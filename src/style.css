@@ -23,6 +23,10 @@
   border-spacing: 0;
 }
 
+.version-row {
+  padding: 10px 12px;
+}
+
 .version-label {
   background: color-mix(in srgb, currentColor 12%, transparent);
   border-radius: 99px;

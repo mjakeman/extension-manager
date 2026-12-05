@@ -123,8 +123,6 @@ update_installed_icon (ExmVersionsDialog *self,
     gboolean installed = self->installed_version > 0 && version == self->installed_version;
 
     gtk_widget_set_visible (icon, installed);
-    // Hide the prefixes box too, so that it takes no space in the row
-    gtk_widget_set_visible (gtk_widget_get_parent (icon), installed);
 }
 
 static void
@@ -133,6 +131,18 @@ on_more_btn_activated (AdwButtonRow      *btn G_GNUC_UNUSED,
 {
     gtk_widget_set_sensitive (GTK_WIDGET (self->more_btn), FALSE);
     g_signal_emit (self, signals[SIGNAL_LOAD_MORE], 0);
+}
+
+static GtkWidget *
+create_label (const gchar *text)
+{
+    GtkWidget *label = gtk_label_new (text);
+
+    gtk_label_set_xalign (GTK_LABEL (label), 0);
+    gtk_label_set_wrap (GTK_LABEL (label), TRUE);
+    gtk_label_set_wrap_mode (GTK_LABEL (label), PANGO_WRAP_WORD_CHAR);
+
+    return label;
 }
 
 ExmVersionsDialog *
@@ -173,7 +183,9 @@ exm_versions_dialog_add_release (ExmVersionsDialog *self,
                                   const gchar       *created,
                                   ExmShellVersions  *shell_versions)
 {
-    AdwActionRow *row;
+    GtkWidget    *row;
+    GtkWidget    *row_box;
+    GtkWidget    *content_box;
     AdwWrapBox   *wrap_box;
     GtkWidget    *icon;
     GHashTable   *seen;
@@ -194,22 +206,27 @@ exm_versions_dialog_add_release (ExmVersionsDialog *self,
 
     g_free (date);
 
-    row = ADW_ACTION_ROW (adw_action_row_new ());
-    adw_preferences_row_set_title (ADW_PREFERENCES_ROW (row), title);
+    content_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+    gtk_widget_set_hexpand (content_box, TRUE);
+
+    gtk_box_append (GTK_BOX (content_box), create_label (title));
     g_free (title);
 
     if (subtitle)
     {
-        adw_action_row_set_subtitle (row, subtitle);
+        GtkWidget *subtitle_label = create_label (subtitle);
+
+        gtk_widget_add_css_class (subtitle_label, "dimmed");
+        gtk_widget_add_css_class (subtitle_label, "caption");
+        gtk_box_append (GTK_BOX (content_box), subtitle_label);
         g_free (subtitle);
     }
 
     wrap_box = ADW_WRAP_BOX (adw_wrap_box_new ());
     adw_wrap_box_set_child_spacing (wrap_box, 4);
     adw_wrap_box_set_line_spacing (wrap_box, 4);
-    adw_wrap_box_set_align (wrap_box, 1.0);
-    gtk_widget_set_valign (GTK_WIDGET (wrap_box), GTK_ALIGN_CENTER);
-    gtk_widget_set_margin_start (GTK_WIDGET (wrap_box), 8);
+    gtk_widget_set_margin_top (GTK_WIDGET (wrap_box), 6);
+    gtk_box_append (GTK_BOX (content_box), GTK_WIDGET (wrap_box));
 
     seen = g_hash_table_new (g_direct_hash, g_direct_equal);
 
@@ -247,19 +264,26 @@ exm_versions_dialog_add_release (ExmVersionsDialog *self,
     g_hash_table_unref (seen);
 
     icon = gtk_image_new_from_icon_name ("supported-symbolic");
+    gtk_image_set_pixel_size (GTK_IMAGE (icon), 24);
     gtk_widget_set_valign (icon, GTK_ALIGN_CENTER);
     gtk_widget_add_css_class (icon, "accent");
     // Translators: Tooltip on the installed-version indicator in the versions dialog
     gtk_widget_set_tooltip_text (icon, _("Installed Version"));
-    adw_action_row_add_prefix (row, icon);
 
-    adw_action_row_add_suffix (row, GTK_WIDGET (wrap_box));
+    row_box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 12);
+    gtk_widget_add_css_class (row_box, "version-row");
+    gtk_box_append (GTK_BOX (row_box), content_box);
+    gtk_box_append (GTK_BOX (row_box), icon);
+
+    row = gtk_list_box_row_new ();
+    gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (row), FALSE);
+    gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (row), row_box);
 
     g_object_set_data (G_OBJECT (row), "version", GINT_TO_POINTER (version));
     g_object_set_data (G_OBJECT (row), "installed-icon", icon);
     update_installed_icon (self, GTK_LIST_BOX_ROW (row));
 
-    gtk_list_box_append (self->version_list, GTK_WIDGET (row));
+    gtk_list_box_append (self->version_list, row);
     gtk_stack_set_visible_child_name (self->stack, "list");
 }
 
