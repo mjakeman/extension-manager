@@ -185,6 +185,8 @@ exm_versions_dialog_add_release (ExmVersionsDialog *self,
 {
     GtkWidget    *row;
     GtkWidget    *row_box;
+    GtkWidget    *title_label;
+    GtkWidget    *subtitle_label = NULL;
     GtkWidget    *content_box;
     AdwWrapBox   *wrap_box;
     GtkWidget    *icon;
@@ -209,12 +211,13 @@ exm_versions_dialog_add_release (ExmVersionsDialog *self,
     content_box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
     gtk_widget_set_hexpand (content_box, TRUE);
 
-    gtk_box_append (GTK_BOX (content_box), create_label (title));
+    title_label = create_label (title);
+    gtk_box_append (GTK_BOX (content_box), title_label);
     g_free (title);
 
     if (subtitle)
     {
-        GtkWidget *subtitle_label = create_label (subtitle);
+        subtitle_label = create_label (subtitle);
 
         gtk_widget_add_css_class (subtitle_label, "dimmed");
         gtk_widget_add_css_class (subtitle_label, "caption");
@@ -278,6 +281,14 @@ exm_versions_dialog_add_release (ExmVersionsDialog *self,
     row = gtk_list_box_row_new ();
     gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (row), FALSE);
     gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (row), row_box);
+
+    gtk_accessible_update_relation (GTK_ACCESSIBLE (row),
+                                    GTK_ACCESSIBLE_RELATION_LABELLED_BY, title_label, NULL,
+                                    -1);
+    if (subtitle_label)
+        gtk_accessible_update_relation (GTK_ACCESSIBLE (row),
+                                        GTK_ACCESSIBLE_RELATION_DESCRIBED_BY, subtitle_label, NULL,
+                                        -1);
 
     g_object_set_data (G_OBJECT (row), "version", GINT_TO_POINTER (version));
     g_object_set_data (G_OBJECT (row), "installed-icon", icon);
