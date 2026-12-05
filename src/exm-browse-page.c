@@ -284,6 +284,29 @@ on_first_page_result (GObject       *source,
     g_object_unref (self);
 }
 
+static gboolean
+is_result_listed (GListModel      *model,
+                  ExmSearchResult *result)
+{
+    g_autofree gchar *uuid = NULL;
+    guint n_items = g_list_model_get_n_items (model);
+
+    g_object_get (result, "uuid", &uuid, NULL);
+
+    for (guint i = 0; i < n_items; i++)
+    {
+        g_autoptr (ExmSearchResult) other = g_list_model_get_item (model, i);
+        g_autofree gchar *other_uuid = NULL;
+
+        g_object_get (other, "uuid", &other_uuid, NULL);
+
+        if (g_strcmp0 (uuid, other_uuid) == 0)
+            return TRUE;
+    }
+
+    return FALSE;
+}
+
 static void
 on_next_page_result (GObject       *source,
                      GAsyncResult  *res,
@@ -332,12 +355,15 @@ on_next_page_result (GObject       *source,
 
         // Append to list model
         for (i = 0; i < n_items; i++) {
-            GObject *item;
+            g_autoptr (ExmSearchResult) item = g_list_model_get_item (to_append, i);
 
-            item = g_list_model_get_object (to_append, i);
+            // Pages can overlap if the server's order changes between requests
+            if (is_result_listed (self->search_results_model, item))
+                continue;
+
             g_list_store_append (G_LIST_STORE (self->search_results_model), item);
 
-            if (i == 0)
+            if (g_list_model_get_n_items (self->search_results_model) == n_before + 1)
                gtk_widget_grab_focus (gtk_widget_get_last_child (GTK_WIDGET (self->search_results)));
         }
 
