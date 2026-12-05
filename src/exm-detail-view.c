@@ -200,6 +200,7 @@ exm_detail_view_get_property (GObject    *object,
 }
 
 static void on_bind_manager    (ExmDetailView *self);
+static void update_installed_version (ExmDetailView *self);
 static void update_tools_stack (ExmDetailView *self);
 
 static void
@@ -975,19 +976,7 @@ on_data_loaded (GObject      *source,
             g_free (current_shell);
         }
 
-        {
-            ExmExtension *local_ext = exm_manager_get_by_uuid (self->manager, self->uuid);
-            if (local_ext)
-            {
-                gchar *installed_ver = NULL;
-                g_object_get (local_ext, "version", &installed_ver, NULL);
-                if (installed_ver && installed_ver[0])
-                    exm_versions_dialog_set_installed_version (self->ext_versions_dialog,
-                                                               atoi (installed_ver));
-                g_free (installed_ver);
-                g_object_unref (local_ext);
-            }
-        }
+        update_installed_version (self);
 
         g_signal_connect_swapped (self->ext_versions_dialog, "load-more",
                                    G_CALLBACK (on_load_more_versions), self);
@@ -1327,6 +1316,31 @@ on_toggle_changed (GtkSwitch     *toggle,
 }
 
 static void
+update_installed_version (ExmDetailView *self)
+{
+    ExmExtension *extension;
+    gint installed_version = 0;
+
+    if (!self->ext_versions_dialog || !self->uuid || !self->manager)
+        return;
+
+    extension = exm_manager_get_by_uuid (self->manager, self->uuid);
+    if (extension)
+    {
+        gchar *version = NULL;
+
+        g_object_get (extension, "version", &version, NULL);
+        if (version)
+            installed_version = atoi (version);
+
+        g_free (version);
+        g_object_unref (extension);
+    }
+
+    exm_versions_dialog_set_installed_version (self->ext_versions_dialog, installed_version);
+}
+
+static void
 update_tools_stack (ExmDetailView *self)
 {
     gboolean is_installed;
@@ -1335,6 +1349,8 @@ update_tools_stack (ExmDetailView *self)
         return;
 
     is_installed = exm_manager_is_installed_uuid (self->manager, self->uuid);
+
+    update_installed_version (self);
 
     gtk_stack_set_visible_child_name (self->tools_stack,
                                       is_installed ? "installed-tools-page"
