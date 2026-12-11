@@ -47,6 +47,33 @@ enum {
 
 static guint signals[N_SIGNALS];
 
+/* Shows the installed-version indicator on @row if, and only if, @row is
+ * the installed version. */
+static void
+update_installed_indicator (ExmVersionsDialog *self,
+                            AdwActionRow      *row)
+{
+    GtkWidget *icon = g_object_get_data (G_OBJECT (row), "installed-icon");
+    gint version = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (row), "version"));
+    gboolean installed = self->installed_version > 0 && version == self->installed_version;
+
+    if (installed && !icon)
+    {
+        icon = gtk_image_new_from_icon_name ("supported-symbolic");
+        gtk_widget_set_valign (icon, GTK_ALIGN_CENTER);
+        gtk_widget_add_css_class (icon, "accent");
+        // Translators: Tooltip on the installed-version indicator in the versions dialog
+        gtk_widget_set_tooltip_text (icon, _("Installed Version"));
+        adw_action_row_add_prefix (row, icon);
+        g_object_set_data (G_OBJECT (row), "installed-icon", icon);
+    }
+    else if (!installed && icon)
+    {
+        adw_action_row_remove (row, icon);
+        g_object_set_data (G_OBJECT (row), "installed-icon", NULL);
+    }
+}
+
 /* Version keys: major * 1000 + minor.
  * GNOME 40+ collapses to minor = 0 (e.g. GNOME 46 → key 46000).
  * GNOME 3.x keeps its minor    (e.g. GNOME 3.38 → key 3038).
@@ -231,19 +258,10 @@ exm_versions_dialog_add_release (ExmVersionsDialog *self,
 
     g_hash_table_unref (seen);
 
-    if (self->installed_version > 0 && version == self->installed_version)
-    {
-        GtkWidget *icon = gtk_image_new_from_icon_name ("supported-symbolic");
-        gtk_widget_set_valign (icon, GTK_ALIGN_CENTER);
-        gtk_widget_add_css_class (icon, "accent");
-        // Translators: Tooltip on the installed-version indicator in the versions dialog
-        gtk_widget_set_tooltip_text (icon, _("Installed Version"));
-        adw_action_row_add_prefix (row, icon);
-    }
-
     adw_action_row_add_suffix (row, GTK_WIDGET (wrap_box));
 
     g_object_set_data (G_OBJECT (row), "version", GINT_TO_POINTER (version));
+    update_installed_indicator (self, row);
 
     gtk_list_box_append (self->version_list, GTK_WIDGET (row));
     gtk_stack_set_visible_child_name (self->stack, "list");
@@ -253,7 +271,18 @@ void
 exm_versions_dialog_set_installed_version (ExmVersionsDialog *self,
                                             gint               version)
 {
+    GtkListBoxRow *row;
+
+    if (self->installed_version == version)
+        return;
+
     self->installed_version = version;
+
+    for (gint i = 0; (row = gtk_list_box_get_row_at_index (self->version_list, i)) != NULL; i++)
+    {
+        if (ADW_IS_ACTION_ROW (row))
+            update_installed_indicator (self, ADW_ACTION_ROW (row));
+    }
 }
 
 void
