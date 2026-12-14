@@ -4,104 +4,120 @@ using Adw 1;
 template $ExmInstalledPage: Gtk.Widget {
   notify::manager => $on_bind_manager();
 
-  Gtk.Stack stack {
-    transition-type: crossfade;
-    vexpand: true;
+  Adw.ToolbarView {
+    content: Gtk.Stack stack {
+      transition-type: crossfade;
 
-    Gtk.StackPage page_list {
-      name: "page_list";
+      Gtk.StackPage page_list {
+        name: "page_list";
 
-      child: Adw.PreferencesPage {
-        banner: Adw.Banner updates_banner {
-          button-label: _("_Log Out…");
-          button-style: suggested;
-          action-name: "app.logout";
-        };
+        child: Adw.PreferencesPage {
+          banner: Adw.Banner updates_banner {
+            button-label: _("_Log Out…");
+            button-style: suggested;
+            action-name: "app.logout";
+          };
 
-        Adw.PreferencesGroup {
-          Adw.SwitchRow global_toggle {
-            [prefix]
-            Gtk.Image {
-              icon-name: 'puzzle-piece-symbolic';
+          Adw.PreferencesGroup {
+            Adw.SwitchRow global_toggle {
+              [prefix]
+              Gtk.Image {
+                icon-name: 'puzzle-piece-symbolic';
+              }
+
+              title: _("Use Extensions");
+              subtitle: _("Extensions can cause performance and stability issues");
             }
-
-            title: _("Use Extensions");
-            subtitle: _("Extensions can cause performance and stability issues");
           }
-        }
 
-        Adw.PreferencesGroup user_prefs_group {
-          notify::visible => $on_visible_stack_changed();
-          title: _("User-Installed Extensions");
+          Adw.PreferencesGroup user_prefs_group {
+            notify::visible => $on_visible_stack_changed();
+            title: _("User-Installed Extensions");
 
-          header-suffix: Gtk.ToggleButton select_btn {
+            header-suffix: Gtk.ToggleButton select_btn {
+              styles [
+                "flat",
+              ]
+
+              valign: center;
+              icon-name: "check-round-outline-symbolic";
+              active: bind template.selection-mode bidirectional;
+              // Translators: Tooltip of the Select button in the user-installed extensions group
+              tooltip-text: _("Select Extensions");
+            };
+          }
+
+          Adw.PreferencesGroup system_prefs_group {
+            notify::visible => $on_visible_stack_changed();
+            title: _("System Extensions");
+          }
+        };
+      }
+
+      Gtk.StackPage {
+        name: "page_results";
+
+        child: Adw.PreferencesPage {
+          Adw.PreferencesGroup search_prefs_group {}
+        };
+      }
+
+      Gtk.StackPage {
+        name: "page_no_results";
+
+        child: Adw.StatusPage {
+          icon-name: "edit-find-symbolic";
+          title: _("No Results Found");
+          description: _("Try a different search or search online");
+
+          child: Gtk.Button {
             styles [
-              "flat",
+              "pill",
             ]
 
-            valign: center;
-            icon-name: "check-round-outline-symbolic";
-            active: bind template.selection-mode bidirectional;
-            // Translators: Tooltip of the Select button in the user-installed extensions group
-            tooltip-text: _("Select Extensions");
+            label: _("_Search Online");
+            use-underline: true;
+            halign: center;
+            action-name: "win.search-online";
           };
-        }
-
-        Adw.PreferencesGroup system_prefs_group {
-          notify::visible => $on_visible_stack_changed();
-          title: _("System Extensions");
-        }
-      };
-    }
-
-    Gtk.StackPage {
-      name: "page_results";
-
-      child: Adw.PreferencesPage {
-        Adw.PreferencesGroup search_prefs_group {}
-      };
-    }
-
-    Gtk.StackPage {
-      name: "page_no_results";
-
-      child: Adw.StatusPage {
-        icon-name: "edit-find-symbolic";
-        title: _("No Results Found");
-        description: _("Try a different search or search online");
-
-        child: Gtk.Button {
-          styles [
-            "pill",
-          ]
-
-          label: _("_Search Online");
-          use-underline: true;
-          halign: center;
-          action-name: "win.search-online";
         };
-      };
-    }
+      }
 
-    Gtk.StackPage {
-      name: "page_empty";
+      Gtk.StackPage {
+        name: "page_empty";
 
-      child: Adw.StatusPage {
-        icon-name: "puzzle-piece-symbolic";
-        title: _("No Extensions Installed");
-        description: _("Search online to install extensions");
+        child: Adw.StatusPage {
+          icon-name: "puzzle-piece-symbolic";
+          title: _("No Extensions Installed");
+          description: _("Search online to install extensions");
 
-        child: Gtk.Button {
-          styles [
-            "pill",
-          ]
+          child: Gtk.Button {
+            styles [
+              "pill",
+            ]
 
-          label: _("_Search Online");
-          use-underline: true;
-          halign: center;
-          action-name: "win.search-online";
+            label: _("_Search Online");
+            use-underline: true;
+            halign: center;
+            action-name: "win.search-online";
+          };
         };
-      };
+      }
+    };
+
+    [bottom]
+    Gtk.ActionBar {
+      revealed: bind template.selection-mode;
+
+      [end]
+      Gtk.Button {
+        styles [
+          "destructive-action",
+        ]
+
+        label: _("Uninstall…");
+        action-name: "win.uninstall-selected";
+      }
     }
   }
 }
