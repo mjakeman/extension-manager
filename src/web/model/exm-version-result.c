@@ -22,6 +22,7 @@
 #include "exm-version-result.h"
 
 #include "exm-shell-versions.h"
+#include "../../exm-types.h"
 
 #include <json-glib/json-glib.h>
 
@@ -156,6 +157,14 @@ exm_version_result_supports_shell_version (ExmVersionResult *self,
     g_return_val_if_fail (self, FALSE);
 
     return exm_shell_versions_supports (self->shell_versions, shell_version);
+}
+
+gboolean
+exm_version_result_is_active (ExmVersionResult *self)
+{
+    g_return_val_if_fail (self, FALSE);
+
+    return self->status == EXM_VERSION_STATUS_ACTIVE;
 }
 
 static void

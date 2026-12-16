@@ -34,4 +34,6 @@ ExmVersionResult *exm_version_result_new                    (void);
 gboolean          exm_version_result_supports_shell_version (ExmVersionResult *self,
                                                              const gchar      *shell_version);
 
+gboolean          exm_version_result_is_active              (ExmVersionResult *self);
+
 G_END_DECLS
