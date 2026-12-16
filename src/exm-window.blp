@@ -119,6 +119,7 @@ template $ExmWindow: Adw.ApplicationWindow {
               [bottom]
               Adw.ViewSwitcherBar switcher_bar {
                 stack: view_stack;
+                visible: bind installed_page.selection-mode inverted;
               }
             };
           }
