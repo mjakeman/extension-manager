@@ -728,7 +728,7 @@ on_version_loaded (GObject      *source,
     {
         gint version;
         gchar *version_name = NULL;
-        gchar **session_modes;
+        gchar **session_modes = NULL;
 
         g_object_get (compatible_version,
                       "version", &version,
@@ -744,6 +744,7 @@ on_version_loaded (GObject      *source,
             version_name = g_strdup_printf ("%d", version);
         gtk_label_set_label (self->version_label, version_name);
         update_session_modes_row (self, session_modes);
+        g_strfreev (session_modes);
 
         if (self->ext_versions_dialog)
             exm_versions_dialog_set_compatible_release (self->ext_versions_dialog, version);
