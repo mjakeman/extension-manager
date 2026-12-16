@@ -1,0 +1,749 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the extension-manager package.
+# phlostically <phlostically@users.noreply.hosted.weblate.org>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: extension-manager\n"
+"Report-Msgid-Bugs-To: https://github.com/mjakeman/extension-manager/issues\n"
+"POT-Creation-Date: 2026-10-31 19:17+0100\n"
+"PO-Revision-Date: 2026-12-04 03:51+0000\n"
+"Last-Translator: phlostically <phlostically@users.noreply.hosted.weblate.org>"
+"\n"
+"Language-Team: Esperanto <https://hosted.weblate.org/projects/extension-"
+"manager/app/eo/>\n"
+"Language: eo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.12.1.dev0\n"
+
+#: data/com.mattjakeman.ExtensionManager.desktop.in.in:2
+#: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:6
+#: src/exm-window.blp:7
+msgid "Extension Manager"
+msgstr "Etendaĵo-Administrilo"
+
+#: data/com.mattjakeman.ExtensionManager.desktop.in.in:12
+msgid "Manage GNOME Shell Extensions"
+msgstr "Administri etendaĵojn de GNOME-Ŝelo"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons. The list MUST also end with a semicolon.
+#. Make sure to leave the original strings and add your translations afterwards, so that users can search both in English and your language.
+#: data/com.mattjakeman.ExtensionManager.desktop.in.in:15
+msgid "extension;manager;shell;"
+msgstr "extension;manager;shell;etendaĵo;kromprogramo;administrilo;ŝelo;"
+
+#: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:7
+msgid "Install GNOME Extensions"
+msgstr "Instali etendaĵojn por GNOME"
+
+#: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:13
+msgid "Browse and install GNOME Shell extensions to customise your desktop."
+msgstr ""
+"Foliumi kaj instali etendaĵojn por GNOME-Ŝelo por adapti vian labortablon."
+
+#: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:14
+msgid "Features:"
+msgstr "Funkcioj:"
+
+#: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:16
+#: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:26
+msgid "Browse extensions.gnome.org right inside the app"
+msgstr "Foliumi extensions.gnome.org rekte en la apo"
+
+#: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:17
+#: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:22
+msgid "Manage the extensions you already have installed"
+msgstr "Administri jam instalitajn etendaĵojn"
+
+#: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:30
+msgid "See all the details of your extensions"
+msgstr "Vidi ĉiujn detalojn pri viaj etendaĵoj"
+
+#: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:34
+msgid "Check your extensions compatibility with the next version of GNOME"
+msgstr "Kontroli la kongruecon de viaj etendaĵoj kun la sekva versio de GNOME"
+
+#: src/exm-application.c:236
+msgid "Browse, install, and manage GNOME Shell Extensions."
+msgstr "Foliumi, instali, kaj administri etendaĵojn por GNOME-Ŝelo."
+
+#. Translators: Use 'Name email@domain.com' or 'Name https://website.example' (without single quotes). Do not delete existing names, write yours on a new line.
+#: src/exm-application.c:239
+msgid "translator-credits"
+msgstr "Phlostically"
+
+#: src/exm-application.c:241
+msgid "Contributors"
+msgstr "Kontribuintoj"
+
+#: src/exm-author-page.blp:95
+msgid "Authored Extensions"
+msgstr "Aŭtoritaj etendaĵoj"
+
+#: src/exm-author-page.blp:126
+msgid "No Extensions Found"
+msgstr "Neniu etendaĵo troviĝis"
+
+#: src/exm-author-page.blp:159 src/exm-browse-page.blp:190
+#: src/exm-comment-dialog.blp:34 src/exm-detail-view.blp:61
+#: src/exm-detail-view.blp:499 src/exm-upgrade-assistant.blp:99
+msgid "Connection Error"
+msgstr "Eraro pri konekto"
+
+#: src/exm-browse-page.blp:16
+msgid "Search for Extensions"
+msgstr "Serĉi etendaĵojn"
+
+#: src/exm-browse-page.blp:17
+msgid ""
+"Enter a keyword to search 'extensions.gnome.org' for GNOME Shell Extensions"
+msgstr ""
+"Tajpu ŝlosilvorton por serĉi «extensions.gnome.org» pri etendaĵoj por GNOME-"
+"Ŝelo"
+
+#: src/exm-browse-page.blp:49 src/exm-browse-page.c:498
+msgid "Descending Order"
+msgstr "Malkreskante"
+
+#: src/exm-browse-page.blp:58
+msgctxt "Sort search results"
+msgid "None"
+msgstr "Nenio"
+
+#: src/exm-browse-page.blp:59
+msgid "Popularity"
+msgstr "Populareco"
+
+#: src/exm-browse-page.blp:60
+msgctxt "Sort search results"
+msgid "Downloads"
+msgstr "Nombro de elŝutoj"
+
+#: src/exm-browse-page.blp:61
+msgid "Updated"
+msgstr "Dato de ĝisdatigo"
+
+#: src/exm-browse-page.blp:62
+msgid "Created"
+msgstr "Dato de kreo"
+
+#: src/exm-browse-page.blp:69
+msgid "Sort search results"
+msgstr "Ordigi rezultojn de serĉo"
+
+#: src/exm-browse-page.blp:115
+msgid "_Load More Results"
+msgstr "Ŝargi p_li da rezultoj"
+
+#: src/exm-browse-page.blp:149 src/exm-installed-page.blp:70
+msgid "No Results Found"
+msgstr "Neniu rezulto troviĝis"
+
+#: src/exm-browse-page.blp:156
+msgid "Try a different search"
+msgstr "Provu alian serĉon"
+
+#: src/exm-browse-page.c:493
+msgid "Ascending Order"
+msgstr "Kreskante"
+
+#: src/exm-comment-dialog.blp:13 src/exm-detail-view.blp:456
+msgid "Reviews and Comments"
+msgstr "Recenzoj kaj komentoj"
+
+#: src/exm-comment-dialog.blp:25 src/exm-detail-view.c:1054
+#: src/exm-install-button.c:147
+msgid "Loading"
+msgstr "Ŝargante"
+
+#: src/exm-comment-tile.blp:35 src/exm-detail-view.blp:157
+msgid "Author"
+msgstr "Aŭtoro"
+
+#: src/exm-detail-view.blp:52
+msgid "Loading Details"
+msgstr "Ŝargante detalojn"
+
+#: src/exm-detail-view.blp:71 src/exm-window.c:504
+msgid "An Error Occurred"
+msgstr "Okazis eraro"
+
+#: src/exm-detail-view.blp:72
+msgid "No extension details available"
+msgstr "Mankas detaloj pri etendaĵo"
+
+#. Translators: Banner title shown when the extension has a runtime error
+#: src/exm-detail-view.blp:85
+msgid "This extension has an error"
+msgstr "Okazis eraro pri ĉi tiu etendaĵo"
+
+#: src/exm-detail-view.blp:86
+msgid "_View Details"
+msgstr "_Vidi detalojn"
+
+#: src/exm-detail-view.blp:115
+msgid "Extension Icon"
+msgstr "Piktogramo de etendaĵo"
+
+#: src/exm-detail-view.blp:142
+msgid "Name"
+msgstr "Nomo"
+
+#. Translators: Button tooltip to remove an installed extension
+#: src/exm-detail-view.blp:190
+msgid "Remove Extension"
+msgstr "Malinstali etendaĵon"
+
+#. Translators: Button tooltip to open extension preferences
+#. Translators: Button's tooltip to open extension's preferences dialog
+#: src/exm-detail-view.blp:202 src/exm-extension-row.blp:72
+msgid "Open extension preferences"
+msgstr "Malfermi agordilon de etendaĵo"
+
+#. Translators: Switch tooltip to enable or disable the extension
+#. Translators: Switch's tooltip to enable/disable this extension
+#: src/exm-detail-view.blp:210 src/exm-extension-row.blp:83
+msgid "Toggle Extension"
+msgstr "Baskuligi etendaĵon"
+
+#: src/exm-detail-view.blp:234
+msgid "Enlarge Image"
+msgstr "Pligrandigi bildon"
+
+#: src/exm-detail-view.blp:242 src/exm-screenshot.blp:23
+msgid "Extension Screenshot"
+msgstr "Ekrankopio de etendaĵo"
+
+#: src/exm-detail-view.blp:256
+msgid "Description"
+msgstr "Priskribo"
+
+#: src/exm-detail-view.blp:284
+msgctxt "Number of downloads"
+msgid "Downloads"
+msgstr "Elŝutoj"
+
+#: src/exm-detail-view.blp:304
+msgid "Version"
+msgstr "Versio"
+
+#. Translators: Icon's tooltip when an extension update is available
+#: src/exm-detail-view.blp:321 src/exm-extension-row.blp:26
+msgid "A newer version of this extension is available"
+msgstr "Ekzistas nova versio de ĉi tiu etendaĵo"
+
+#. Translators: Icon's tooltip when an extension is incompatible
+#: src/exm-detail-view.blp:335 src/exm-extension-row.blp:43
+#: src/exm-install-button.c:142
+msgid "This extension is incompatible with your current version of GNOME"
+msgstr "Jen etendaĵo ne kongrua kun via aktuala versio de GNOME"
+
+#: src/exm-detail-view.blp:357
+msgid "Session Modes"
+msgstr "Seancaj reĝimoj"
+
+#: src/exm-detail-view.blp:372
+msgid "Location"
+msgstr "Loko"
+
+#: src/exm-detail-view.blp:386
+msgid "Links"
+msgstr "Ligiloj"
+
+#: src/exm-detail-view.blp:396
+msgid "Homepage"
+msgstr "Retejo"
+
+#: src/exm-detail-view.blp:412 src/exm-detail-view.blp:427
+msgid "Donate"
+msgstr "Donaci"
+
+#: src/exm-detail-view.blp:438
+msgid "View on Extensions"
+msgstr "Vidi ĉe extensions.gnome.org"
+
+#: src/exm-detail-view.blp:479
+msgid "Reviews and comments are disabled for this extension"
+msgstr "Recencoj kaj komentoj ne estas haveblaj por ĉi tiu etendaĵo"
+
+#: src/exm-detail-view.blp:522
+msgid "There are no reviews or comments"
+msgstr "Mankas recenzoj kaj komentoj"
+
+#: src/exm-detail-view.blp:551
+msgid "_Show All"
+msgstr "_Montri ĉiujn"
+
+#: src/exm-detail-view.c:561
+msgid "Unlock Dialog"
+msgstr "Dialogo por malŝlosado"
+
+#: src/exm-detail-view.c:562
+msgid "GDM"
+msgstr "GDM"
+
+#: src/exm-detail-view.c:664 src/exm-detail-view.c:770
+#: src/exm-detail-view.c:948
+msgid "Unsupported"
+msgstr "Nesubtenata"
+
+#: src/exm-detail-view.c:819
+msgid "Unknown"
+msgstr "Nekonata"
+
+#. Translators: '%s' = extension name
+#: src/exm-detail-view.c:917
+#, c-format
+msgid "%s Icon"
+msgstr "Piktogramo de %s"
+
+#. Translators: '%s' = extension name
+#: src/exm-detail-view.c:937
+#, c-format
+msgid "%s Screenshot"
+msgstr "Ekrankopio de %s"
+
+#. Success indicator
+#: src/exm-detail-view.c:1228 src/exm-error-dialog.c:126
+#: src/exm-extension-error-dialog.c:82 src/exm-upgrade-assistant.c:350
+msgid "Copied"
+msgstr "Kopiita"
+
+#: src/exm-error-dialog.blp:7
+msgid "Error Report"
+msgstr "Raporto pri eraro"
+
+#: src/exm-error-dialog.blp:22
+msgid "An unexpected error occurred in Extension Manager"
+msgstr "Okazis neatendita eraro en Etendaĵo-Administrilo"
+
+#: src/exm-error-dialog.blp:36 src/exm-extension-error-dialog.blp:36
+msgid "Copy to Clipboard"
+msgstr "Kopii en tondujon"
+
+#: src/exm-error-dialog.blp:77
+msgid "_New Issue"
+msgstr "_Nova cimo"
+
+#: src/exm-error-dialog.c:174
+msgid "Please open a new issue and attach the following information:"
+msgstr "Bonvolu krei novan cimraporton kun la jenaj informoj:"
+
+#. Translators: '%s' = Name of Distributor (e.g. "Packager123")
+#: src/exm-error-dialog.c:178
+#, c-format
+msgid ""
+"You are using a third-party build of Extension Manager. Please <span "
+"weight=\"bold\">contact the package distributor (%s) first</span> before "
+"filing an issue. Be sure to attach the following information:"
+msgstr ""
+"Vi uzas triapartian konstruon de Etendaĵo-Administrilo. Bonvolu <span "
+"weight=\"bold\">kontakti la distribuanton de la pako (%s) unue</span> antaŭ "
+"ol raporti cimon. Bonvolu alkroĉi la jenajn informojn:"
+
+#: src/exm-extension-error-dialog.blp:9
+msgid "Extension Error"
+msgstr "Eraro pri etendaĵo"
+
+#. Translators: Button to report an extension error to its developer
+#: src/exm-extension-error-dialog.blp:77
+msgid "_Report Issue"
+msgstr "_Raporti cimon"
+
+#: src/exm-extension-error-dialog.c:54
+#, c-format
+msgid "“%s” Failed to Load"
+msgstr "Malsukcesis ŝargi «%s»"
+
+#: src/exm-extension-error-dialog.c:55
+msgid "Extension Failed to Load"
+msgstr "Malsukcesis ŝargi etendaĵon"
+
+#. Translators: Button's tooltip to view an extension's error details
+#: src/exm-extension-row.blp:58
+msgid "An error occurred while loading this extension"
+msgstr "Okazis eraro dum ŝargado de ĉi tiu etendaĵo"
+
+#: src/exm-install-button.c:125
+msgid "Install…"
+msgstr "Instali…"
+
+#: src/exm-install-button.c:130
+msgid "Installing"
+msgstr "Instalante"
+
+#: src/exm-install-button.c:134
+msgctxt "State"
+msgid "Installed"
+msgstr "Instalita"
+
+#: src/exm-install-button.c:138
+msgid "Unsupported…"
+msgstr "Nesubtenata…"
+
+#: src/exm-installed-page.blp:16
+msgid "_Log Out…"
+msgstr "E_lsaluti…"
+
+#: src/exm-installed-page.blp:28
+msgid "Use Extensions"
+msgstr "Uzi etendaĵojn"
+
+#: src/exm-installed-page.blp:29
+msgid "Extensions can cause performance and stability issues"
+msgstr "Etendaĵoj povas kaŭzi problemojn pri rendimento kaj stabileco"
+
+#: src/exm-installed-page.blp:35 src/exm-upgrade-assistant.blp:135
+msgid "User-Installed Extensions"
+msgstr "Etendaĵoj instalitaj de uzanto"
+
+#. Translators: Tooltip of the Select button in the user-installed extensions group
+#: src/exm-installed-page.blp:46 src/exm-window.c:602
+msgid "Select Extensions"
+msgstr "Elekti etendaĵojn"
+
+#: src/exm-installed-page.blp:52 src/exm-upgrade-assistant.blp:139
+msgid "System Extensions"
+msgstr "Sistemaj etendaĵoj"
+
+#: src/exm-installed-page.blp:71
+msgid "Try a different search or search online"
+msgstr "Provu alian serĉon, aŭ serĉu Interrete"
+
+#: src/exm-installed-page.blp:78 src/exm-installed-page.blp:99
+msgid "_Search Online"
+msgstr "_Serĉi Interrete"
+
+#: src/exm-installed-page.blp:91 src/exm-upgrade-assistant.c:489
+msgid "No Extensions Installed"
+msgstr "Neniu etendaĵo instalita"
+
+#: src/exm-installed-page.blp:92
+msgid "Search online to install extensions"
+msgstr "Serĉu Interrete por instali etendaĵojn"
+
+#. Translators: '%d' = number of extensions that will be updated
+#: src/exm-installed-page.c:393
+#, c-format
+msgid "%d extension will be updated on next login"
+msgid_plural "%d extensions will be updated on next login"
+msgstr[0] "%d etendaĵo ĝisdatiĝos dum sekva ensaluto"
+msgstr[1] "%d etendaĵoj ĝisdatiĝos dum sekva ensaluto"
+
+#: src/exm-rating.c:142
+#, c-format
+msgid "%i Star"
+msgid_plural "%i Stars"
+msgstr[0] "%i stelo"
+msgstr[1] "%i steloj"
+
+#. Translators: Button's tooltip to zoom out screenshots
+#: src/exm-screenshot-view.blp:37
+msgid "Zoom Out"
+msgstr "Malzomi"
+
+#. Translators: Button's tooltip to zoom in screenshots
+#: src/exm-screenshot-view.blp:51
+msgid "Zoom In"
+msgstr "Zomi"
+
+#: src/exm-shortcuts-dialog.blp:6
+msgctxt "shortcuts dialog"
+msgid "Views"
+msgstr "Vidoj"
+
+#: src/exm-shortcuts-dialog.blp:9
+msgctxt "shortcuts dialog"
+msgid "Switch to Installed"
+msgstr "Ŝanĝi al vido de instalitaĵoj"
+
+#: src/exm-shortcuts-dialog.blp:14
+msgctxt "shortcuts dialog"
+msgid "Switch to Browse"
+msgstr "Ŝanĝi al foliuma vido"
+
+#: src/exm-shortcuts-dialog.blp:20
+msgctxt "shortcuts dialog"
+msgid "Screenshot View"
+msgstr "Vido de ekrankopio"
+
+#: src/exm-shortcuts-dialog.blp:23
+msgctxt "shortcuts dialog"
+msgid "Zoom In"
+msgstr "Zomi"
+
+#: src/exm-shortcuts-dialog.blp:28
+msgctxt "shortcuts dialog"
+msgid "Zoom Out"
+msgstr "Malzomi"
+
+#: src/exm-shortcuts-dialog.blp:33
+msgctxt "shortcuts dialog"
+msgid "Reset Zoom"
+msgstr "Defaŭltigi zomon"
+
+#: src/exm-shortcuts-dialog.blp:39
+msgctxt "shortcuts dialog"
+msgid "App"
+msgstr "Apo"
+
+#: src/exm-shortcuts-dialog.blp:42
+msgctxt "shortcuts dialog"
+msgid "Toggle Search"
+msgstr "Baskuligi serĉon"
+
+#: src/exm-shortcuts-dialog.blp:47
+msgctxt "shortcuts dialog"
+msgid "Keyboard Shortcuts"
+msgstr "Fulmoklavoj"
+
+#: src/exm-shortcuts-dialog.blp:52
+msgctxt "shortcuts dialog"
+msgid "Close Window"
+msgstr "Fermi fenestron"
+
+#: src/exm-shortcuts-dialog.blp:57
+msgctxt "shortcuts dialog"
+msgid "Quit"
+msgstr "Forlasi"
+
+#: src/exm-upgrade-assistant.blp:11
+msgid "Upgrade Assistant"
+msgstr "Asistilo por ĝisdatigado"
+
+#: src/exm-upgrade-assistant.blp:65
+msgid "_Check Compatibility"
+msgstr "_Kontroli kongruecon"
+
+#: src/exm-upgrade-assistant.blp:145
+msgid "_Copy to Clipboard"
+msgstr "_Kopii en tondujon"
+
+#: src/exm-upgrade-assistant.c:192
+#, c-format
+msgid "Checked %d/%d Extensions"
+msgstr "Kontrolinte %d el %d etendaĵoj"
+
+#. Set percentage text
+#: src/exm-upgrade-assistant.c:211
+#, c-format
+msgid "%d%% Compatible"
+msgstr "%d%% Kongrua"
+
+#: src/exm-upgrade-assistant.c:227
+#, c-format
+msgid ""
+"<b>%d out of %d</b> extensions currently installed on this system have been "
+"marked as supporting <b>GNOME %s</b>"
+msgstr ""
+"<b>%d el %d</b> etendaĵoj aktuale instalitaj sur ĉi tiu sistemo, laŭ "
+"metadatumoj, subtenas <b>GNOME %s</b>"
+
+#: src/exm-upgrade-assistant.c:234
+#, c-format
+msgid "If you switch to GNOME %s now, all of your extensions should work"
+msgstr "Se vi ĝisdatigos GNOME al versio %s, ĉiuj viaj etendaĵoj daŭre funkcios"
+
+#: src/exm-upgrade-assistant.c:239
+#, c-format
+msgid "If you switch to GNOME %s now, %d of your extensions might not work"
+msgstr ""
+"Se vi ĝisdatigos GNOME al versio %s, eble %d el viaj etendaĵoj ne funkcios"
+
+#. Translators: Icon's tooltip when an extension is compatible
+#: src/exm-upgrade-assistant.c:586
+msgid "A compatible version of the extension exists"
+msgstr "Ekzistas kongrua versio de la etendaĵo"
+
+#. Translators: Icon's tooltip when an extension is not compatible
+#: src/exm-upgrade-assistant.c:593
+msgid "No compatible version of the extension exists"
+msgstr "Ne ekzistas kongrua versio de la etendaĵo"
+
+#. Translators: Icon's tooltip when an extension compatibility is unknown
+#: src/exm-upgrade-assistant.c:600
+msgid ""
+"This extension is not hosted on extensions.gnome.org. Its compatibility "
+"cannot be determined."
+msgstr ""
+"Jen etendaĵo ne gastigita ĉe extensions.gnome.org. Ĝia kongrueco estas "
+"nekonata."
+
+#: src/exm-upgrade-assistant.c:691
+#, c-format
+msgid ""
+"You are currently running <b>GNOME %s</b>. Select a version of GNOME below "
+"and check whether your extensions will continue to be available."
+msgstr ""
+"Vi aktuale rulas <b>GNOME %s</b>. Elektu version de GNOME ĉi-sube por "
+"kontroli, ĉu viaj etendaĵoj daŭre funkcius sub tiu versio."
+
+#: src/exm-versions-dialog.blp:13
+msgid "Version History"
+msgstr "Historio de versioj"
+
+#: src/exm-versions-dialog.blp:25
+msgid "Loading Versions"
+msgstr "Ŝargante versiojn"
+
+#: src/exm-versions-dialog.blp:34
+msgid "No Version History"
+msgstr "Neniu historio pri versioj"
+
+#: src/exm-versions-dialog.blp:71
+msgid "_Load More Versions"
+msgstr "Ŝargi p_li da versioj"
+
+#. Translators: Tooltip on the installed-version indicator in the versions dialog
+#: src/exm-versions-dialog.c:240
+msgid "Installed Version"
+msgstr "Instalita versio"
+
+#: src/exm-window.blp:61
+msgid "Cancel"
+msgstr "Nuligi"
+
+#. Translators: Tooltip of the search icon in the header bar
+#: src/exm-window.blp:69
+msgid "Search Installed Extensions"
+msgstr "Serĉi instalitajn etendaĵojn"
+
+#: src/exm-window.blp:78
+msgid "Main Menu"
+msgstr "Ĉefmenuo"
+
+#: src/exm-window.blp:88
+msgid "Search for installed extensions"
+msgstr "Serĉi instalitajn etendaĵojn"
+
+#: src/exm-window.blp:99
+msgctxt "Navigation"
+msgid "_Installed"
+msgstr "_Instalita"
+
+#: src/exm-window.blp:111
+msgctxt "Navigation"
+msgid "_Browse"
+msgstr "_Foliumi"
+
+#: src/exm-window.blp:129
+msgid "Uninstall…"
+msgstr "Malinstali…"
+
+#: src/exm-window.blp:159
+msgid "GNOME Shell Unavailable"
+msgstr "GNOME-Ŝelo ne estas disponebla"
+
+#: src/exm-window.blp:160
+msgid "Log in to a GNOME session to manage extensions"
+msgstr "Ensalutu en seancon de GNOME por administri etendaĵojn"
+
+#: src/exm-window.blp:169
+msgid "_Discover GNOME"
+msgstr "_Malkovri GNOME"
+
+#: src/exm-window.blp:186
+msgid "Sort _Enabled First"
+msgstr "Ordigi ŝ_altitajn etendaĵojn unue"
+
+#: src/exm-window.blp:192
+msgid "_Show Unsupported"
+msgstr "Montri ne_subtenatajn"
+
+#: src/exm-window.blp:199
+msgid "_Upgrade Assistant"
+msgstr "_Asistilo por ĝisdatigado"
+
+#: src/exm-window.blp:200
+msgid "_Keyboard Shortcuts"
+msgstr "_Fulmoklavoj"
+
+#: src/exm-window.blp:201
+msgid "_About Extension Manager"
+msgstr "_Pri Etendaĵo-Administrilo"
+
+#: src/exm-window.blp:206
+msgid "Uninstall Extension?"
+msgstr "Ĉu malinstali etendaĵon?"
+
+#: src/exm-window.blp:208
+msgid ""
+"The extension's features and functionality will no longer be accessible. Are "
+"you sure you want to uninstall?"
+msgstr ""
+"La funkcioj de la etendaĵo estos ne plu disponeblaj. Ĉu vi certe volas "
+"malinstali ĝin?"
+
+#: src/exm-window.blp:214 src/exm-window.blp:225
+msgid "_No"
+msgstr "_Ne"
+
+#: src/exm-window.blp:215 src/exm-window.blp:226
+msgid "_Yes"
+msgstr "_Jes"
+
+#: src/exm-window.blp:220
+msgid "Uninstall Extensions?"
+msgstr "Ĉu malinstali etendaĵojn?"
+
+#: src/exm-window.blp:231
+msgid "Unsupported Extension"
+msgstr "Nesubtenata etendaĵo"
+
+#: src/exm-window.blp:232
+msgid ""
+"This extension does not support your GNOME Shell version. It may cause "
+"errors if installed."
+msgstr ""
+"Jen etendaĵo ne subtenanta vian version de GNOME-Ŝelo. Se ĝi estus ŝaltita, "
+"ĝi eble kaŭzus erarojn."
+
+#: src/exm-window.blp:238
+msgid "_Install Anyway"
+msgstr "_Instali malgraŭe"
+
+#: src/exm-window.blp:239
+msgid "_Go Back"
+msgstr "_Reen"
+
+#: src/exm-window.c:505
+msgid "_Details"
+msgstr "_Detaloj"
+
+#. Translators: "%u" = number of selected extensions; shown as the header bar title
+#: src/exm-window.c:605
+#, c-format
+msgid "%u Selected"
+msgid_plural "%u Selected"
+msgstr[0] "%u elektita"
+msgstr[1] "%u elektitaj"
+
+#: src/exm-window.c:652
+#, c-format
+msgid ""
+"The extension's features and functionality will no longer be accessible. Are "
+"you sure you want to uninstall %u extension?"
+msgid_plural ""
+"Their features and functionality will no longer be accessible. Are you sure "
+"you want to uninstall %u extensions?"
+msgstr[0] ""
+"La funkcioj de la etendaĵo estos ne plu disponeblaj. Ĉu vi certe volas "
+"malinstali %u etendaĵon?"
+msgstr[1] ""
+"La funkcioj de la etendaĵoj estos ne plu disponeblaj. Ĉu vi certe volas "
+"malinstali %u etendaĵojn?"
+
+#: src/web/exm-request-handler.c:145
+msgid ""
+"Check <a href='https://status.gnome.org/'>GNOME infrastructure status</a> "
+"and try again later"
+msgstr ""
+"Kontrolu <a href='https://status.gnome.org/'>la staton de la infrastrukturo "
+"de GNOME</a> kaj reprovu poste"
+
+#: src/web/exm-request-handler.c:146
+msgid "Check your network status and try again"
+msgstr "Kontrolu la staton de via reto, kaj reprovu"
