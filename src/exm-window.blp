@@ -117,24 +117,9 @@ template $ExmWindow: Adw.ApplicationWindow {
               };
 
               [bottom]
-              Gtk.ActionBar {
-                revealed: bind installed_page.selection-mode;
-
-                [end]
-                Gtk.Button {
-                  styles [
-                    "destructive-action",
-                  ]
-
-                  label: _("Uninstall…");
-                  sensitive: bind $has_selection(installed_page.n-selected) as <bool>;
-                  clicked => $on_uninstall_selected_clicked();
-                }
-              }
-
-              [bottom]
               Adw.ViewSwitcherBar switcher_bar {
                 stack: view_stack;
+                visible: bind installed_page.selection-mode inverted;
               }
             };
           }

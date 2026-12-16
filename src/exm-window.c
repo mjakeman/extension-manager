@@ -605,11 +605,13 @@ selection_title_text (GObject *object G_GNUC_UNUSED,
     return g_strdup_printf (ngettext ("%u Selected", "%u Selected", n_selected), n_selected);
 }
 
-static gboolean
-has_selection (GObject *object G_GNUC_UNUSED,
-               guint    n_selected)
+static void
+on_n_selected_changed (ExmWindow *self)
 {
-    return n_selected > 0;
+    guint n_selected = 0;
+
+    g_object_get (self->installed_page, "n-selected", &n_selected, NULL);
+    gtk_widget_action_set_enabled (GTK_WIDGET (self), "win.uninstall-selected", n_selected > 0);
 }
 
 static void
@@ -639,14 +641,18 @@ on_uninstall_confirm_response (AdwAlertDialog  *dialog G_GNUC_UNUSED,
 }
 
 static void
-on_uninstall_selected_clicked (GtkButton *btn G_GNUC_UNUSED,
-                               ExmWindow *self)
+uninstall_selected (GtkWidget  *widget,
+                    const char *action_name G_GNUC_UNUSED,
+                    GVariant   *param G_GNUC_UNUSED)
 {
+    ExmWindow *self = EXM_WINDOW (widget);
     guint n;
     char *body;
     SelectRemoveData *data;
 
     g_object_get (self->installed_page, "n-selected", &n, NULL);
+    if (n == 0)
+        return;
 
     body = g_strdup_printf (
         ngettext ("The extension's features and functionality will no longer "
@@ -752,6 +758,11 @@ exm_window_constructed (GObject *object)
     g_object_set (self->installed_page, "manager", self->manager, NULL);
     g_object_set (self->browse_page, "manager", self->manager, NULL);
 
+    g_signal_connect_object (self->installed_page, "notify::n-selected",
+                             G_CALLBACK (on_n_selected_changed), self,
+                             G_CONNECT_SWAPPED);
+    on_n_selected_changed (self);
+
     g_signal_connect (self->manager,
                       "updates-available",
                       G_CALLBACK (on_updates_available),
@@ -818,10 +829,8 @@ exm_window_class_init (ExmWindowClass *klass)
 
     gtk_widget_class_bind_template_callback (widget_class, on_visible_page_changed);
     gtk_widget_class_bind_template_callback (widget_class, on_cancel_selection_clicked);
-    gtk_widget_class_bind_template_callback (widget_class, on_uninstall_selected_clicked);
     gtk_widget_class_bind_template_callback (widget_class, selection_mode_page_name);
     gtk_widget_class_bind_template_callback (widget_class, selection_title_text);
-    gtk_widget_class_bind_template_callback (widget_class, has_selection);
 
     // TODO: Refactor ExmWindow into a separate ExmController and supply the
     // necessary actions/methods/etc in there. A reference to this new object can
@@ -843,6 +852,7 @@ exm_window_class_init (ExmWindowClass *klass)
     gtk_widget_class_install_action (widget_class, "win.search-online", NULL, search_online);
     gtk_widget_class_install_action (widget_class, "win.search-installed", "s", search_installed);
     gtk_widget_class_install_action (widget_class, "win.discover-gnome", NULL, discover_gnome);
+    gtk_widget_class_install_action (widget_class, "win.uninstall-selected", NULL, uninstall_selected);
     gtk_widget_class_install_action (widget_class, "screenshot.zoom-in", NULL, screenshot_zoom);
     gtk_widget_class_install_action (widget_class, "screenshot.zoom-out", NULL, screenshot_zoom);
     gtk_widget_class_install_action (widget_class, "screenshot.zoom-reset", NULL, screenshot_zoom);
