@@ -682,6 +682,12 @@ on_version_loaded (GObject      *source,
     {
         ExmVersionResult *item = EXM_VERSION_RESULT (g_list_model_get_object (list, i));
 
+        if (!exm_version_result_is_active (item))
+        {
+            g_object_unref (item);
+            continue;
+        }
+
         gboolean is_compatible = exm_version_result_supports_shell_version (item, shell_version);
 
         if (self->ext_versions_dialog)
@@ -774,16 +780,19 @@ on_version_loaded (GObject      *source,
         {
             guint n_items = g_list_model_get_n_items (list);
 
-            if (n_items > 0)
+            for (guint i = n_items; i > 0; i--)
             {
-                ExmVersionResult *latest = EXM_VERSION_RESULT (g_list_model_get_object (list, n_items - 1));
+                g_autoptr (ExmVersionResult) latest = EXM_VERSION_RESULT (g_list_model_get_object (list, i - 1));
                 gchar **session_modes = NULL;
+
+                if (!exm_version_result_is_active (latest))
+                    continue;
 
                 g_object_get (latest, "session_modes", &session_modes, NULL);
                 update_session_modes_row (self, session_modes);
 
                 g_strfreev (session_modes);
-                g_object_unref (latest);
+                break;
             }
         }
 
