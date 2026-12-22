@@ -660,14 +660,15 @@ populate_drop_down (ExmUpgradeAssistant *self)
 
     g_info ("Current GNOME Version: %d\n", current_gnome_version);
 
-    // Make sure we at least have GNOME 40-43 regardless
+    // Make sure we at least have GNOME 40-50 regardless
     // of the date calculation. Update this periodically
-    current_gnome_version = MAX(43, current_gnome_version);
+    current_gnome_version = MAX(50, current_gnome_version);
 
     // Populate dropdown and version map
     string_list = gtk_string_list_new (NULL);
 
-    for (index = 40; index <= current_gnome_version; index++)
+    // 10 versions of GNOME are equivalent to 5 years of support for most LTS distributions (e.g. Ubuntu)
+    for (index = current_gnome_version; index >= current_gnome_version - 10; index--)
     {
         gchar *key = g_strdup_printf ("%d", index);
         gtk_string_list_append (string_list, key);
@@ -675,7 +676,7 @@ populate_drop_down (ExmUpgradeAssistant *self)
     }
 
     adw_combo_row_set_model (self->drop_down, G_LIST_MODEL (string_list));
-    adw_combo_row_set_selected (self->drop_down, g_list_model_get_n_items (G_LIST_MODEL (string_list)) - 1);
+    adw_combo_row_set_selected (self->drop_down, 0);
 }
 
 static void
