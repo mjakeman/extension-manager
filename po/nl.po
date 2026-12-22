@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extension-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/mjakeman/extension-manager/issues\n"
-"POT-Creation-Date: 2026-10-31 19:17+0100\n"
+"POT-Creation-Date: 2026-12-22 18:58+0000\n"
 "PO-Revision-Date: 2026-10-08 18:51+0000\n"
 "Last-Translator: Philip Goto <philip.goto@gmail.com>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/extension-manager/"
@@ -95,7 +95,7 @@ msgstr "Geen uitbreidingen gevonden"
 
 #: src/exm-author-page.blp:159 src/exm-browse-page.blp:190
 #: src/exm-comment-dialog.blp:34 src/exm-detail-view.blp:61
-#: src/exm-detail-view.blp:499 src/exm-upgrade-assistant.blp:99
+#: src/exm-detail-view.blp:500 src/exm-upgrade-assistant.blp:99
 msgid "Connection Error"
 msgstr "Verbindings­fout"
 
@@ -110,7 +110,7 @@ msgstr ""
 "Voer een zoek­term in om ‘extensions.gnome.org’ te door­zoeken op GNOME Shell-"
 "uitbreidingen"
 
-#: src/exm-browse-page.blp:49 src/exm-browse-page.c:498
+#: src/exm-browse-page.blp:49 src/exm-browse-page.c:524
 msgid "Descending Order"
 msgstr "Aflopende volgorde"
 
@@ -152,15 +152,15 @@ msgstr "Geen resultaten gevonden"
 msgid "Try a different search"
 msgstr "Probeer een andere zoek­opdracht"
 
-#: src/exm-browse-page.c:493
+#: src/exm-browse-page.c:519
 msgid "Ascending Order"
 msgstr "Oplopende volgorde"
 
-#: src/exm-comment-dialog.blp:13 src/exm-detail-view.blp:456
+#: src/exm-comment-dialog.blp:13 src/exm-detail-view.blp:457
 msgid "Reviews and Comments"
 msgstr "Beoordelingen en opmerkingen"
 
-#: src/exm-comment-dialog.blp:25 src/exm-detail-view.c:1054
+#: src/exm-comment-dialog.blp:25 src/exm-detail-view.c:1053
 #: src/exm-install-button.c:147
 msgid "Loading"
 msgstr "Bezig met laden"
@@ -202,8 +202,10 @@ msgstr "Naam"
 
 #. Translators: Button tooltip to remove an installed extension
 #: src/exm-detail-view.blp:190
-msgid "Remove Extension"
-msgstr "Uitbreiding verwijderen"
+#, fuzzy
+#| msgid "Uninstall Extension?"
+msgid "Uninstall Extension"
+msgstr "Uitbreiding verwĳderen?"
 
 #. Translators: Button tooltip to open extension preferences
 #. Translators: Button's tooltip to open extension's preferences dialog
@@ -271,53 +273,56 @@ msgstr "Start­pagina"
 msgid "Donate"
 msgstr "Doneren"
 
-#: src/exm-detail-view.blp:438
-msgid "View on Extensions"
+#. Translators: Title of a row under 'Links' that opens the extension's page on 'extensions.gnome.org'
+#: src/exm-detail-view.blp:439
+#, fuzzy
+#| msgid "View on Extensions"
+msgid "View on GNOME Extensions Website"
 msgstr "Uitbreidings­pagina openen"
 
-#: src/exm-detail-view.blp:479
+#: src/exm-detail-view.blp:480
 msgid "Reviews and comments are disabled for this extension"
 msgstr "Beoordelingen en opmerkingen zĳn uitgeschakeld voor deze uitbreiding"
 
-#: src/exm-detail-view.blp:522
+#: src/exm-detail-view.blp:523
 msgid "There are no reviews or comments"
 msgstr "Er zĳn geen beoordelingen of opmerkingen"
 
-#: src/exm-detail-view.blp:551
+#: src/exm-detail-view.blp:552
 msgid "_Show All"
 msgstr "_Alles tonen"
 
-#: src/exm-detail-view.c:561
+#: src/exm-detail-view.c:562
 msgid "Unlock Dialog"
 msgstr "Ontgrendel­dialoog"
 
-#: src/exm-detail-view.c:562
+#: src/exm-detail-view.c:563
 msgid "GDM"
 msgstr "GDM"
 
-#: src/exm-detail-view.c:664 src/exm-detail-view.c:770
-#: src/exm-detail-view.c:948
+#: src/exm-detail-view.c:665 src/exm-detail-view.c:778
+#: src/exm-detail-view.c:959
 msgid "Unsupported"
 msgstr "Niet-ondersteund"
 
-#: src/exm-detail-view.c:819
+#: src/exm-detail-view.c:830
 msgid "Unknown"
 msgstr "Onbekend"
 
 #. Translators: '%s' = extension name
-#: src/exm-detail-view.c:917
+#: src/exm-detail-view.c:928
 #, c-format
 msgid "%s Icon"
 msgstr "Icoon van %s"
 
 #. Translators: '%s' = extension name
-#: src/exm-detail-view.c:937
+#: src/exm-detail-view.c:948
 #, c-format
 msgid "%s Screenshot"
 msgstr "Scherm­afdruk van %s"
 
 #. Success indicator
-#: src/exm-detail-view.c:1228 src/exm-error-dialog.c:126
+#: src/exm-detail-view.c:1227 src/exm-error-dialog.c:126
 #: src/exm-extension-error-dialog.c:82 src/exm-upgrade-assistant.c:350
 msgid "Copied"
 msgstr "Gekopieerd"
@@ -437,6 +442,10 @@ msgstr "Geen uitbreidingen geïnstalleerd"
 #: src/exm-installed-page.blp:92
 msgid "Search online to install extensions"
 msgstr "Zoek online om uitbreidingen te installeren"
+
+#: src/exm-installed-page.blp:118
+msgid "Uninstall…"
+msgstr "Deïnstalleren…"
 
 #. Translators: '%d' = number of extensions that will be updated
 #: src/exm-installed-page.c:393
@@ -587,7 +596,7 @@ msgstr ""
 "Deze uitbreiding is niet beschikbaar op extensions.gnome.org, waardoor de "
 "compatibiliteit niet kan worden vastgesteld."
 
-#: src/exm-upgrade-assistant.c:691
+#: src/exm-upgrade-assistant.c:692
 #, c-format
 msgid ""
 "You are currently running <b>GNOME %s</b>. Select a version of GNOME below "
@@ -613,7 +622,7 @@ msgid "_Load More Versions"
 msgstr "_Meer versies laden"
 
 #. Translators: Tooltip on the installed-version indicator in the versions dialog
-#: src/exm-versions-dialog.c:240
+#: src/exm-versions-dialog.c:274
 msgid "Installed Version"
 msgstr "Geïnstalleerde versie"
 
@@ -644,49 +653,45 @@ msgctxt "Navigation"
 msgid "_Browse"
 msgstr "_Bladeren"
 
-#: src/exm-window.blp:129
-msgid "Uninstall…"
-msgstr "Deïnstalleren…"
-
-#: src/exm-window.blp:159
+#: src/exm-window.blp:144
 msgid "GNOME Shell Unavailable"
 msgstr "GNOME Shell niet beschikbaar"
 
-#: src/exm-window.blp:160
+#: src/exm-window.blp:145
 msgid "Log in to a GNOME session to manage extensions"
 msgstr "Log in op een GNOME-sessie om uitbreidingen te beheren"
 
-#: src/exm-window.blp:169
+#: src/exm-window.blp:154
 msgid "_Discover GNOME"
 msgstr "_Ontdek GNOME"
 
-#: src/exm-window.blp:186
+#: src/exm-window.blp:171
 msgid "Sort _Enabled First"
 msgstr "_Ingeschakelde bovenaan tonen"
 
-#: src/exm-window.blp:192
+#: src/exm-window.blp:177
 #, fuzzy
 #| msgid "_Show Unsupported"
 msgid "_Show Unsupported"
 msgstr "_Niet-ondersteunde tonen"
 
-#: src/exm-window.blp:199
+#: src/exm-window.blp:184
 msgid "_Upgrade Assistant"
 msgstr "_Bĳwerk­assistent"
 
-#: src/exm-window.blp:200
+#: src/exm-window.blp:185
 msgid "_Keyboard Shortcuts"
 msgstr "_Snel­toetsen"
 
-#: src/exm-window.blp:201
+#: src/exm-window.blp:186
 msgid "_About Extension Manager"
 msgstr "_Over Uitbreidings­beheer"
 
-#: src/exm-window.blp:206
+#: src/exm-window.blp:191
 msgid "Uninstall Extension?"
 msgstr "Uitbreiding verwĳderen?"
 
-#: src/exm-window.blp:208
+#: src/exm-window.blp:193
 msgid ""
 "The extension's features and functionality will no longer be accessible. Are "
 "you sure you want to uninstall?"
@@ -694,23 +699,23 @@ msgstr ""
 "De functionaliteit van de uitbreiding zal niet langer toegankelijk zijn. "
 "Weet u zeker dat u deze wilt verwĳderen?"
 
-#: src/exm-window.blp:214 src/exm-window.blp:225
+#: src/exm-window.blp:199 src/exm-window.blp:210
 msgid "_No"
 msgstr "_Nee"
 
-#: src/exm-window.blp:215 src/exm-window.blp:226
+#: src/exm-window.blp:200 src/exm-window.blp:211
 msgid "_Yes"
 msgstr "_Ja"
 
-#: src/exm-window.blp:220
+#: src/exm-window.blp:205
 msgid "Uninstall Extensions?"
 msgstr "Uitbreidingen verwĳderen?"
 
-#: src/exm-window.blp:231
+#: src/exm-window.blp:216
 msgid "Unsupported Extension"
 msgstr "Niet-ondersteunde uitbreiding"
 
-#: src/exm-window.blp:232
+#: src/exm-window.blp:217
 msgid ""
 "This extension does not support your GNOME Shell version. It may cause "
 "errors if installed."
@@ -718,11 +723,11 @@ msgstr ""
 "Deze uitbreiding is niet compatibel met uw huidige GNOME Shell-versie. Er "
 "kunnen fouten optreden als u deze installeert."
 
-#: src/exm-window.blp:238
+#: src/exm-window.blp:223
 msgid "_Install Anyway"
 msgstr "Toch _installeren"
 
-#: src/exm-window.blp:239
+#: src/exm-window.blp:224
 msgid "_Go Back"
 msgstr "_Terug"
 
@@ -738,7 +743,7 @@ msgid_plural "%u Selected"
 msgstr[0] "%u uitbreiding geselecteerd"
 msgstr[1] "%u uitbreidingen geselecteerd"
 
-#: src/exm-window.c:652
+#: src/exm-window.c:658
 #, c-format
 msgid ""
 "The extension's features and functionality will no longer be accessible. Are "
@@ -764,6 +769,9 @@ msgstr ""
 #: src/web/exm-request-handler.c:146
 msgid "Check your network status and try again"
 msgstr "Controleer uw netwerk­verbinding en probeer opnieuw"
+
+#~ msgid "Remove Extension"
+#~ msgstr "Uitbreiding verwijderen"
 
 #~ msgid "Error"
 #~ msgstr "Fout"

@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extension-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/mjakeman/extension-manager/issues\n"
-"POT-Creation-Date: 2026-10-31 19:17+0100\n"
+"POT-Creation-Date: 2026-12-22 18:58+0000\n"
 "PO-Revision-Date: 2025-10-12 09:54+0000\n"
 "Last-Translator: Osiride <usiride@gmail.com>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/extension-"
@@ -102,7 +102,7 @@ msgstr "Nessuna estensione installata"
 
 #: src/exm-author-page.blp:159 src/exm-browse-page.blp:190
 #: src/exm-comment-dialog.blp:34 src/exm-detail-view.blp:61
-#: src/exm-detail-view.blp:499 src/exm-upgrade-assistant.blp:99
+#: src/exm-detail-view.blp:500 src/exm-upgrade-assistant.blp:99
 msgid "Connection Error"
 msgstr "Errore di connessione"
 
@@ -115,7 +115,7 @@ msgid ""
 "Enter a keyword to search 'extensions.gnome.org' for GNOME Shell Extensions"
 msgstr "Inserire un termine per cercare estensioni su 'extensions.gnome.org'"
 
-#: src/exm-browse-page.blp:49 src/exm-browse-page.c:498
+#: src/exm-browse-page.blp:49 src/exm-browse-page.c:524
 msgid "Descending Order"
 msgstr "Ordine decrescente"
 
@@ -157,15 +157,15 @@ msgstr "Nessun risultato"
 msgid "Try a different search"
 msgstr "Prova una ricerca diversa"
 
-#: src/exm-browse-page.c:493
+#: src/exm-browse-page.c:519
 msgid "Ascending Order"
 msgstr "Ordine crescente"
 
-#: src/exm-comment-dialog.blp:13 src/exm-detail-view.blp:456
+#: src/exm-comment-dialog.blp:13 src/exm-detail-view.blp:457
 msgid "Reviews and Comments"
 msgstr "Recensioni e commenti"
 
-#: src/exm-comment-dialog.blp:25 src/exm-detail-view.c:1054
+#: src/exm-comment-dialog.blp:25 src/exm-detail-view.c:1053
 #: src/exm-install-button.c:147
 msgid "Loading"
 msgstr "Caricamento"
@@ -210,9 +210,9 @@ msgstr "Nome"
 #. Translators: Button tooltip to remove an installed extension
 #: src/exm-detail-view.blp:190
 #, fuzzy
-#| msgid "Use Extensions"
-msgid "Remove Extension"
-msgstr "Estensioni"
+#| msgid "Uninstall Extension?"
+msgid "Uninstall Extension"
+msgstr "Disinstallare l'estensione?"
 
 #. Translators: Button tooltip to open extension preferences
 #. Translators: Button's tooltip to open extension's preferences dialog
@@ -282,53 +282,56 @@ msgstr "Home page"
 msgid "Donate"
 msgstr "Donare"
 
-#: src/exm-detail-view.blp:438
-msgid "View on Extensions"
+#. Translators: Title of a row under 'Links' that opens the extension's page on 'extensions.gnome.org'
+#: src/exm-detail-view.blp:439
+#, fuzzy
+#| msgid "View on Extensions"
+msgid "View on GNOME Extensions Website"
 msgstr "Pagina di GNOME Extensions"
 
-#: src/exm-detail-view.blp:479
+#: src/exm-detail-view.blp:480
 msgid "Reviews and comments are disabled for this extension"
 msgstr "Recensioni e commenti sono disabilitati per questa estensione"
 
-#: src/exm-detail-view.blp:522
+#: src/exm-detail-view.blp:523
 msgid "There are no reviews or comments"
 msgstr "Non ci sono recensioni o commenti"
 
-#: src/exm-detail-view.blp:551
+#: src/exm-detail-view.blp:552
 msgid "_Show All"
 msgstr "_Mostra tutto"
 
-#: src/exm-detail-view.c:561
+#: src/exm-detail-view.c:562
 msgid "Unlock Dialog"
 msgstr "Sblocca dialogo"
 
-#: src/exm-detail-view.c:562
+#: src/exm-detail-view.c:563
 msgid "GDM"
 msgstr "GDM"
 
-#: src/exm-detail-view.c:664 src/exm-detail-view.c:770
-#: src/exm-detail-view.c:948
+#: src/exm-detail-view.c:665 src/exm-detail-view.c:778
+#: src/exm-detail-view.c:959
 msgid "Unsupported"
 msgstr "Non compatibile"
 
-#: src/exm-detail-view.c:819
+#: src/exm-detail-view.c:830
 msgid "Unknown"
 msgstr "Sconosciuta"
 
 #. Translators: '%s' = extension name
-#: src/exm-detail-view.c:917
+#: src/exm-detail-view.c:928
 #, c-format
 msgid "%s Icon"
 msgstr "%s Icona"
 
 #. Translators: '%s' = extension name
-#: src/exm-detail-view.c:937
+#: src/exm-detail-view.c:948
 #, c-format
 msgid "%s Screenshot"
 msgstr "%s Screenshot"
 
 #. Success indicator
-#: src/exm-detail-view.c:1228 src/exm-error-dialog.c:126
+#: src/exm-detail-view.c:1227 src/exm-error-dialog.c:126
 #: src/exm-extension-error-dialog.c:82 src/exm-upgrade-assistant.c:350
 msgid "Copied"
 msgstr "Copiato"
@@ -452,6 +455,12 @@ msgstr "Nessuna estensione installata"
 #: src/exm-installed-page.blp:92
 msgid "Search online to install extensions"
 msgstr "Cerca online per installare le estensioni"
+
+#: src/exm-installed-page.blp:118
+#, fuzzy
+#| msgid "Install…"
+msgid "Uninstall…"
+msgstr "Installa…"
 
 #. Translators: '%d' = number of extensions that will be updated
 #: src/exm-installed-page.c:393
@@ -600,7 +609,7 @@ msgstr ""
 "Questa estensione non è distribuita su extensions.gnome.org. Non è possibile "
 "verificarne la compatibilità."
 
-#: src/exm-upgrade-assistant.c:691
+#: src/exm-upgrade-assistant.c:692
 #, c-format
 msgid ""
 "You are currently running <b>GNOME %s</b>. Select a version of GNOME below "
@@ -632,7 +641,7 @@ msgid "_Load More Versions"
 msgstr "Carica più risultati"
 
 #. Translators: Tooltip on the installed-version indicator in the versions dialog
-#: src/exm-versions-dialog.c:240
+#: src/exm-versions-dialog.c:274
 #, fuzzy
 #| msgid "User-Installed Extensions"
 msgid "Installed Version"
@@ -665,51 +674,45 @@ msgctxt "Navigation"
 msgid "_Browse"
 msgstr "_Sfoglia"
 
-#: src/exm-window.blp:129
-#, fuzzy
-#| msgid "Install…"
-msgid "Uninstall…"
-msgstr "Installa…"
-
-#: src/exm-window.blp:159
+#: src/exm-window.blp:144
 msgid "GNOME Shell Unavailable"
 msgstr ""
 
-#: src/exm-window.blp:160
+#: src/exm-window.blp:145
 msgid "Log in to a GNOME session to manage extensions"
 msgstr ""
 
-#: src/exm-window.blp:169
+#: src/exm-window.blp:154
 msgid "_Discover GNOME"
 msgstr ""
 
-#: src/exm-window.blp:186
+#: src/exm-window.blp:171
 msgid "Sort _Enabled First"
 msgstr "Prima _estensioni attive"
 
-#: src/exm-window.blp:192
+#: src/exm-window.blp:177
 #, fuzzy
 #| msgid "_Show Unsupported"
 msgid "_Show Unsupported"
 msgstr "_Mostra non compatibili"
 
-#: src/exm-window.blp:199
+#: src/exm-window.blp:184
 msgid "_Upgrade Assistant"
 msgstr "_Assistente di aggiornamento"
 
-#: src/exm-window.blp:200
+#: src/exm-window.blp:185
 msgid "_Keyboard Shortcuts"
 msgstr "_Scorciatoie da tastiera"
 
-#: src/exm-window.blp:201
+#: src/exm-window.blp:186
 msgid "_About Extension Manager"
 msgstr "_Informazioni"
 
-#: src/exm-window.blp:206
+#: src/exm-window.blp:191
 msgid "Uninstall Extension?"
 msgstr "Disinstallare l'estensione?"
 
-#: src/exm-window.blp:208
+#: src/exm-window.blp:193
 msgid ""
 "The extension's features and functionality will no longer be accessible. Are "
 "you sure you want to uninstall?"
@@ -717,25 +720,25 @@ msgstr ""
 "Le caratteristiche e le funzionalità dell'estensione non saranno più "
 "accessibili. Sei sicuro di voler disinstallare?"
 
-#: src/exm-window.blp:214 src/exm-window.blp:225
+#: src/exm-window.blp:199 src/exm-window.blp:210
 msgid "_No"
 msgstr "_No"
 
-#: src/exm-window.blp:215 src/exm-window.blp:226
+#: src/exm-window.blp:200 src/exm-window.blp:211
 msgid "_Yes"
 msgstr "_Si"
 
-#: src/exm-window.blp:220
+#: src/exm-window.blp:205
 #, fuzzy
 #| msgid "Uninstall Extension?"
 msgid "Uninstall Extensions?"
 msgstr "Disinstallare l'estensione?"
 
-#: src/exm-window.blp:231
+#: src/exm-window.blp:216
 msgid "Unsupported Extension"
 msgstr "Estensione non supportata"
 
-#: src/exm-window.blp:232
+#: src/exm-window.blp:217
 msgid ""
 "This extension does not support your GNOME Shell version. It may cause "
 "errors if installed."
@@ -743,11 +746,11 @@ msgstr ""
 "Questa estensione non supporta la tua versione di GNOME. Potrebbe causare "
 "errori se installato."
 
-#: src/exm-window.blp:238
+#: src/exm-window.blp:223
 msgid "_Install Anyway"
 msgstr "_Installa comunque"
 
-#: src/exm-window.blp:239
+#: src/exm-window.blp:224
 msgid "_Go Back"
 msgstr "_Torna indietro"
 
@@ -763,7 +766,7 @@ msgid_plural "%u Selected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/exm-window.c:652
+#: src/exm-window.c:658
 #, fuzzy, c-format
 #| msgid ""
 #| "The extension's features and functionality will no longer be accessible. "
@@ -792,6 +795,11 @@ msgstr ""
 #: src/web/exm-request-handler.c:146
 msgid "Check your network status and try again"
 msgstr "Controlla lo stato della tua rete e riprova"
+
+#, fuzzy
+#~| msgid "Use Extensions"
+#~ msgid "Remove Extension"
+#~ msgstr "Estensioni"
 
 #~ msgid "Error"
 #~ msgstr "Errore"
