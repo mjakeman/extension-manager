@@ -187,7 +187,7 @@ template $ExmDetailView: Adw.NavigationPage {
                                   icon-name: "user-trash-symbolic";
                                   valign: center;
                                   // Translators: Button tooltip to remove an installed extension
-                                  tooltip-text: _("Remove Extension");
+                                  tooltip-text: _("Uninstall Extension");
                                   action-name: "page.remove";
                                 }
 
@@ -435,7 +435,8 @@ template $ExmDetailView: Adw.NavigationPage {
 
                         action-name: "detail.open-extensions";
                         activatable: true;
-                        title: _("View on Extensions");
+                        // Translators: Title of a row under 'Links' that opens the extension's page on 'extensions.gnome.org'
+                        title: _("View on GNOME Extensions Website");
 
                         [suffix]
                         Gtk.Image {
