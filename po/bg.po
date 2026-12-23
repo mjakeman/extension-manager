@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: extension-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/mjakeman/extension-manager/issues\n"
 "POT-Creation-Date: 2026-12-22 18:58+0000\n"
-"PO-Revision-Date: 2026-11-03 19:28+0000\n"
+"PO-Revision-Date: 2026-12-23 11:37+0000\n"
 "Last-Translator: Trunars <trunars@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/extension-"
 "manager/app/bg/>\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/com.mattjakeman.ExtensionManager.desktop.in.in:2
 #: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:6
@@ -198,10 +198,8 @@ msgstr "Име"
 
 #. Translators: Button tooltip to remove an installed extension
 #: src/exm-detail-view.blp:190
-#, fuzzy
-#| msgid "Uninstall Extension?"
 msgid "Uninstall Extension"
-msgstr "Деинсталиране на разширение?"
+msgstr "Деинсталиране на разширение"
 
 #. Translators: Button tooltip to open extension preferences
 #. Translators: Button's tooltip to open extension's preferences dialog
@@ -269,10 +267,8 @@ msgstr "Дарение"
 
 #. Translators: Title of a row under 'Links' that opens the extension's page on 'extensions.gnome.org'
 #: src/exm-detail-view.blp:439
-#, fuzzy
-#| msgid "View on Extensions"
 msgid "View on GNOME Extensions Website"
-msgstr "Преглед на разширения"
+msgstr "Преглед на уебсайта на разширенията на GNOME"
 
 #: src/exm-detail-view.blp:480
 msgid "Reviews and comments are disabled for this extension"
