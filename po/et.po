@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: extension-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/mjakeman/extension-manager/issues\n"
 "POT-Creation-Date: 2026-12-22 18:58+0000\n"
-"PO-Revision-Date: 2026-11-01 10:19+0000\n"
+"PO-Revision-Date: 2026-12-23 11:37+0000\n"
 "Last-Translator: Indrek Haav <indrekhaav@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Estonian <https://hosted.weblate.org/projects/extension-"
 "manager/app/et/>\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/com.mattjakeman.ExtensionManager.desktop.in.in:2
 #: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:6
@@ -197,10 +197,8 @@ msgstr "Nimi"
 
 #. Translators: Button tooltip to remove an installed extension
 #: src/exm-detail-view.blp:190
-#, fuzzy
-#| msgid "Uninstall Extension?"
 msgid "Uninstall Extension"
-msgstr "Eemalda laiendus?"
+msgstr "Eemalda laiendus"
 
 #. Translators: Button tooltip to open extension preferences
 #. Translators: Button's tooltip to open extension's preferences dialog
@@ -268,10 +266,8 @@ msgstr "Anneta"
 
 #. Translators: Title of a row under 'Links' that opens the extension's page on 'extensions.gnome.org'
 #: src/exm-detail-view.blp:439
-#, fuzzy
-#| msgid "View on Extensions"
 msgid "View on GNOME Extensions Website"
-msgstr "Vaata veebileheküljel"
+msgstr "Vaata GNOME laienduste veebileheküljel"
 
 #: src/exm-detail-view.blp:480
 msgid "Reviews and comments are disabled for this extension"
