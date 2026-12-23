@@ -15,9 +15,9 @@ msgstr ""
 "Project-Id-Version: extension-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/mjakeman/extension-manager/issues\n"
 "POT-Creation-Date: 2026-12-22 18:58+0000\n"
-"PO-Revision-Date: 2026-12-20 13:51+0000\n"
-"Last-Translator: maple-denial <maple-"
-"denial@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-23 11:37+0000\n"
+"Last-Translator: Hosted Weblate user 54392 "
+"<hamburger2048@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
 "projects/extension-manager/app/zh_Hans/>\n"
 "Language: zh_CN\n"
@@ -199,10 +199,8 @@ msgstr "名称"
 
 #. Translators: Button tooltip to remove an installed extension
 #: src/exm-detail-view.blp:190
-#, fuzzy
-#| msgid "Uninstall Extension?"
 msgid "Uninstall Extension"
-msgstr "卸载扩展吗？"
+msgstr "卸载扩展"
 
 #. Translators: Button tooltip to open extension preferences
 #. Translators: Button's tooltip to open extension's preferences dialog
@@ -270,10 +268,8 @@ msgstr "捐赠"
 
 #. Translators: Title of a row under 'Links' that opens the extension's page on 'extensions.gnome.org'
 #: src/exm-detail-view.blp:439
-#, fuzzy
-#| msgid "View on Extensions"
 msgid "View on GNOME Extensions Website"
-msgstr "在 Extensions 网站中查看"
+msgstr "在 GNOME Extensions 网站查看"
 
 #: src/exm-detail-view.blp:480
 msgid "Reviews and comments are disabled for this extension"
