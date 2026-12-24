@@ -2,13 +2,14 @@
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the extension-manager package.
 # Yaron Shahrabani <sh.yaron@gmail.com>, 2025, 2026.
+# Yaron Shahrabani <yaron@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: extension-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/mjakeman/extension-manager/issues\n"
 "POT-Creation-Date: 2026-12-22 18:58+0000\n"
-"PO-Revision-Date: 2026-07-22 06:01+0000\n"
-"Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
+"PO-Revision-Date: 2026-12-25 09:05+0000\n"
+"Last-Translator: Yaron Shahrabani <yaron@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Hebrew <https://hosted.weblate.org/projects/extension-manager/"
 "app/he/>\n"
 "Language: he\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
 "n % 10 == 0) ? 2 : 3));\n"
-"X-Generator: Weblate 2026.8.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/com.mattjakeman.ExtensionManager.desktop.in.in:2
 #: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:6
@@ -77,7 +78,7 @@ msgstr "ירון שהרבני <sh.yaron@gmail.com>"
 
 #: src/exm-application.c:241
 msgid "Contributors"
-msgstr ""
+msgstr "תורמים"
 
 #: src/exm-author-page.blp:95
 #, fuzzy
@@ -86,10 +87,8 @@ msgid "Authored Extensions"
 msgstr "הרחבה לא נתמכת"
 
 #: src/exm-author-page.blp:126
-#, fuzzy
-#| msgid "No Extensions Installed"
 msgid "No Extensions Found"
-msgstr "אין הרחבות מותקנות"
+msgstr "לא נמצאו הרחבות"
 
 #: src/exm-author-page.blp:159 src/exm-browse-page.blp:190
 #: src/exm-comment-dialog.blp:34 src/exm-detail-view.blp:61
@@ -188,10 +187,8 @@ msgid "_View Details"
 msgstr "הצגת _פרטים"
 
 #: src/exm-detail-view.blp:115
-#, fuzzy
-#| msgid "Extension Error"
 msgid "Extension Icon"
-msgstr "שגיאת הרחבה"
+msgstr "סמל ההרחבה"
 
 #: src/exm-detail-view.blp:142
 msgid "Name"
@@ -199,10 +196,8 @@ msgstr "שם"
 
 #. Translators: Button tooltip to remove an installed extension
 #: src/exm-detail-view.blp:190
-#, fuzzy
-#| msgid "Uninstall Extension?"
 msgid "Uninstall Extension"
-msgstr "להסיר את ההרחבה?"
+msgstr "הסרת הרחבה"
 
 #. Translators: Button tooltip to open extension preferences
 #. Translators: Button's tooltip to open extension's preferences dialog
@@ -221,10 +216,8 @@ msgid "Enlarge Image"
 msgstr "הגדלת תמונה"
 
 #: src/exm-detail-view.blp:242 src/exm-screenshot.blp:23
-#, fuzzy
-#| msgid "%s Screenshot"
 msgid "Extension Screenshot"
-msgstr "צילום מסך של %s"
+msgstr "צילום מסך של ההרחבה"
 
 #: src/exm-detail-view.blp:256
 msgid "Description"
@@ -256,7 +249,7 @@ msgstr "מצבי הפעלה"
 
 #: src/exm-detail-view.blp:372
 msgid "Location"
-msgstr ""
+msgstr "מקום"
 
 #: src/exm-detail-view.blp:386
 msgid "Links"
@@ -272,10 +265,8 @@ msgstr "תרומה"
 
 #. Translators: Title of a row under 'Links' that opens the extension's page on 'extensions.gnome.org'
 #: src/exm-detail-view.blp:439
-#, fuzzy
-#| msgid "View on Extensions"
 msgid "View on GNOME Extensions Website"
-msgstr "הצגה באתר ההרחבות"
+msgstr "הצגה באתר ההרחבות של GNOME"
 
 #: src/exm-detail-view.blp:480
 msgid "Reviews and comments are disabled for this extension"
@@ -663,10 +654,8 @@ msgid "Sort _Enabled First"
 msgstr "סידור המו_פעלות בהתחלה"
 
 #: src/exm-window.blp:177
-#, fuzzy
-#| msgid "Unsupported"
 msgid "_Show Unsupported"
-msgstr "לא נתמך"
+msgstr "ה_צגת לא נתמכות"
 
 #: src/exm-window.blp:184
 msgid "_Upgrade Assistant"
