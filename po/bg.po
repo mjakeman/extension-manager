@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extension-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/mjakeman/extension-manager/issues\n"
-"POT-Creation-Date: 2026-10-31 19:17+0100\n"
-"PO-Revision-Date: 2026-11-03 19:28+0000\n"
+"POT-Creation-Date: 2026-12-22 18:58+0000\n"
+"PO-Revision-Date: 2026-12-23 22:23+0000\n"
 "Last-Translator: Trunars <trunars@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/extension-"
 "manager/app/bg/>\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/com.mattjakeman.ExtensionManager.desktop.in.in:2
 #: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:6
@@ -29,7 +29,7 @@ msgstr "Мениджър на разширения"
 
 #: data/com.mattjakeman.ExtensionManager.desktop.in.in:12
 msgid "Manage GNOME Shell Extensions"
-msgstr "Управление на Разширения на GNOME Shell"
+msgstr "Управление на разширенията на GNOME Shell"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons. The list MUST also end with a semicolon.
 #. Make sure to leave the original strings and add your translations afterwards, so that users can search both in English and your language.
@@ -39,13 +39,13 @@ msgstr "разширение;мениджър;обвивка;"
 
 #: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:7
 msgid "Install GNOME Extensions"
-msgstr "Инсталиране на Разширения на GNOME"
+msgstr "Инсталиране на разширения за GNOME"
 
 #: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:13
 msgid "Browse and install GNOME Shell extensions to customise your desktop."
 msgstr ""
-"Разглеждане и инсталиране на Разширения на GNOME Shell за персонализиране на "
-"вашия работен плот."
+"Разглеждайте и инсталирайте разширения за GNOME Shell, за да персонализирате "
+"работния си плот."
 
 #: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:14
 msgid "Features:"
@@ -72,7 +72,7 @@ msgstr ""
 
 #: src/exm-application.c:236
 msgid "Browse, install, and manage GNOME Shell Extensions."
-msgstr "Разглеждане, инсталиране и управление на Разширения на GNOME Shell."
+msgstr "Разглеждайте, инсталирайте и управлявайте разширенията за GNOME Shell."
 
 #. Translators: Use 'Name email@domain.com' or 'Name https://website.example' (without single quotes). Do not delete existing names, write yours on a new line.
 #: src/exm-application.c:239
@@ -85,7 +85,7 @@ msgstr "Сътрудници"
 
 #: src/exm-author-page.blp:95
 msgid "Authored Extensions"
-msgstr "Авторски разширения"
+msgstr "Разработени разширения"
 
 #: src/exm-author-page.blp:126
 msgid "No Extensions Found"
@@ -93,7 +93,7 @@ msgstr "Не бяха открити разширения"
 
 #: src/exm-author-page.blp:159 src/exm-browse-page.blp:190
 #: src/exm-comment-dialog.blp:34 src/exm-detail-view.blp:61
-#: src/exm-detail-view.blp:499 src/exm-upgrade-assistant.blp:99
+#: src/exm-detail-view.blp:500 src/exm-upgrade-assistant.blp:99
 msgid "Connection Error"
 msgstr "Грешка при свързване"
 
@@ -108,7 +108,7 @@ msgstr ""
 "Въведете ключова дума за търсене в 'extensions.gnome.org' за Разширения на "
 "GNOME Shell"
 
-#: src/exm-browse-page.blp:49 src/exm-browse-page.c:498
+#: src/exm-browse-page.blp:49 src/exm-browse-page.c:524
 msgid "Descending Order"
 msgstr "Низходящ ред"
 
@@ -136,7 +136,7 @@ msgstr "Създадено"
 
 #: src/exm-browse-page.blp:69
 msgid "Sort search results"
-msgstr "Сортиране на резултатите от търсенето"
+msgstr "Подреждане на резултатите от търсенето"
 
 #: src/exm-browse-page.blp:115
 msgid "_Load More Results"
@@ -148,17 +148,17 @@ msgstr "Няма намерени резултати"
 
 #: src/exm-browse-page.blp:156
 msgid "Try a different search"
-msgstr "Опитайте различно търсене"
+msgstr "Опитайте с друга дума за търсене"
 
-#: src/exm-browse-page.c:493
+#: src/exm-browse-page.c:519
 msgid "Ascending Order"
 msgstr "Възходящ ред"
 
-#: src/exm-comment-dialog.blp:13 src/exm-detail-view.blp:456
+#: src/exm-comment-dialog.blp:13 src/exm-detail-view.blp:457
 msgid "Reviews and Comments"
 msgstr "Отзиви и коментари"
 
-#: src/exm-comment-dialog.blp:25 src/exm-detail-view.c:1054
+#: src/exm-comment-dialog.blp:25 src/exm-detail-view.c:1053
 #: src/exm-install-button.c:147
 msgid "Loading"
 msgstr "Зареждане"
@@ -169,7 +169,7 @@ msgstr "Автор"
 
 #: src/exm-detail-view.blp:52
 msgid "Loading Details"
-msgstr "Зареждане на подробности"
+msgstr "Зареждане на подробностите"
 
 #: src/exm-detail-view.blp:71 src/exm-window.c:504
 msgid "An Error Occurred"
@@ -186,7 +186,7 @@ msgstr "Това разширение има грешка"
 
 #: src/exm-detail-view.blp:86
 msgid "_View Details"
-msgstr "_Вижте подробности"
+msgstr "_Преглед на подробностите"
 
 #: src/exm-detail-view.blp:115
 msgid "Extension Icon"
@@ -198,20 +198,20 @@ msgstr "Име"
 
 #. Translators: Button tooltip to remove an installed extension
 #: src/exm-detail-view.blp:190
-msgid "Remove Extension"
-msgstr "Премахване на разширението"
+msgid "Uninstall Extension"
+msgstr "Деинсталиране на разширение"
 
 #. Translators: Button tooltip to open extension preferences
 #. Translators: Button's tooltip to open extension's preferences dialog
 #: src/exm-detail-view.blp:202 src/exm-extension-row.blp:72
 msgid "Open extension preferences"
-msgstr "Отвори предпочитания за разширение"
+msgstr "Отваряне на настройките на разширението"
 
 #. Translators: Switch tooltip to enable or disable the extension
 #. Translators: Switch's tooltip to enable/disable this extension
 #: src/exm-detail-view.blp:210 src/exm-extension-row.blp:83
 msgid "Toggle Extension"
-msgstr "Превключване на разширението"
+msgstr "Включване или изключване на разширението"
 
 #: src/exm-detail-view.blp:234
 msgid "Enlarge Image"
@@ -219,7 +219,7 @@ msgstr "Увеличаване на изображението"
 
 #: src/exm-detail-view.blp:242 src/exm-screenshot.blp:23
 msgid "Extension Screenshot"
-msgstr "Снимка на екрана на разширението"
+msgstr "Екранна снимка на разширението"
 
 #: src/exm-detail-view.blp:256
 msgid "Description"
@@ -237,7 +237,7 @@ msgstr "Версия"
 #. Translators: Icon's tooltip when an extension update is available
 #: src/exm-detail-view.blp:321 src/exm-extension-row.blp:26
 msgid "A newer version of this extension is available"
-msgstr "Налична е по-нова версия на това разширение"
+msgstr "Налична е по-нова версия на разширението"
 
 #. Translators: Icon's tooltip when an extension is incompatible
 #: src/exm-detail-view.blp:335 src/exm-extension-row.blp:43
@@ -247,7 +247,7 @@ msgstr "Това разширение е несъвместимо с текущ�
 
 #: src/exm-detail-view.blp:357
 msgid "Session Modes"
-msgstr "Режими на сесия"
+msgstr "Режими на сесията"
 
 #: src/exm-detail-view.blp:372
 msgid "Location"
@@ -265,53 +265,54 @@ msgstr "Домашна страница"
 msgid "Donate"
 msgstr "Дарение"
 
-#: src/exm-detail-view.blp:438
-msgid "View on Extensions"
-msgstr "Преглед на разширения"
+#. Translators: Title of a row under 'Links' that opens the extension's page on 'extensions.gnome.org'
+#: src/exm-detail-view.blp:439
+msgid "View on GNOME Extensions Website"
+msgstr "Преглед в сайта за разширения на GNOME"
 
-#: src/exm-detail-view.blp:479
+#: src/exm-detail-view.blp:480
 msgid "Reviews and comments are disabled for this extension"
-msgstr "Отзивите и коментарите са деактивирани за това разширение"
+msgstr "Отзивите и коментарите за това разширение са изключени"
 
-#: src/exm-detail-view.blp:522
+#: src/exm-detail-view.blp:523
 msgid "There are no reviews or comments"
 msgstr "Няма отзиви или коментари"
 
-#: src/exm-detail-view.blp:551
+#: src/exm-detail-view.blp:552
 msgid "_Show All"
 msgstr "_Показване на всички"
 
-#: src/exm-detail-view.c:561
-msgid "Unlock Dialog"
-msgstr "Отключване на диалог"
-
 #: src/exm-detail-view.c:562
+msgid "Unlock Dialog"
+msgstr "Диалогов прозорец за отключване"
+
+#: src/exm-detail-view.c:563
 msgid "GDM"
 msgstr "GDM"
 
-#: src/exm-detail-view.c:664 src/exm-detail-view.c:770
-#: src/exm-detail-view.c:948
+#: src/exm-detail-view.c:665 src/exm-detail-view.c:778
+#: src/exm-detail-view.c:959
 msgid "Unsupported"
 msgstr "Не се поддържа"
 
-#: src/exm-detail-view.c:819
+#: src/exm-detail-view.c:830
 msgid "Unknown"
 msgstr "Непознат"
 
 #. Translators: '%s' = extension name
-#: src/exm-detail-view.c:917
+#: src/exm-detail-view.c:928
 #, c-format
 msgid "%s Icon"
-msgstr "%s Икона"
+msgstr "Икона на %s"
 
 #. Translators: '%s' = extension name
-#: src/exm-detail-view.c:937
+#: src/exm-detail-view.c:948
 #, c-format
 msgid "%s Screenshot"
-msgstr "%s Екранна снимка"
+msgstr "Екранна снимка на %s"
 
 #. Success indicator
-#: src/exm-detail-view.c:1228 src/exm-error-dialog.c:126
+#: src/exm-detail-view.c:1227 src/exm-error-dialog.c:126
 #: src/exm-extension-error-dialog.c:82 src/exm-upgrade-assistant.c:350
 msgid "Copied"
 msgstr "Копирано"
@@ -322,19 +323,19 @@ msgstr "Доклад за грешка"
 
 #: src/exm-error-dialog.blp:22
 msgid "An unexpected error occurred in Extension Manager"
-msgstr "Възникна неочаквана грешка в Мениджър на разширения"
+msgstr "Възникна неочаквана грешка в „Мениджър на разширения“"
 
 #: src/exm-error-dialog.blp:36 src/exm-extension-error-dialog.blp:36
 msgid "Copy to Clipboard"
-msgstr "Копирай в клипборда"
+msgstr "Копиране в клипборда"
 
 #: src/exm-error-dialog.blp:77
 msgid "_New Issue"
-msgstr "_Нов брой"
+msgstr "_Нов сигнал"
 
 #: src/exm-error-dialog.c:174
 msgid "Please open a new issue and attach the following information:"
-msgstr "Моля, отворете нова тема и прикачете следната информация:"
+msgstr "Създайте нов сигнал и приложете следната информация:"
 
 #. Translators: '%s' = Name of Distributor (e.g. "Packager123")
 #: src/exm-error-dialog.c:178
@@ -355,12 +356,12 @@ msgstr "Грешка в разширението"
 #. Translators: Button to report an extension error to its developer
 #: src/exm-extension-error-dialog.blp:77
 msgid "_Report Issue"
-msgstr "_Докладване на проблем"
+msgstr "_Подаване на сигнал"
 
 #: src/exm-extension-error-dialog.c:54
 #, c-format
 msgid "“%s” Failed to Load"
-msgstr "“%s” не успя да се зареди"
+msgstr "„%s“ не успя да се зареди"
 
 #: src/exm-extension-error-dialog.c:55
 msgid "Extension Failed to Load"
@@ -369,7 +370,7 @@ msgstr "Разширението не успя да се зареди"
 #. Translators: Button's tooltip to view an extension's error details
 #: src/exm-extension-row.blp:58
 msgid "An error occurred while loading this extension"
-msgstr "Възникна грешка при зареждането на това разширение"
+msgstr "Възникна грешка при зареждането на разширението"
 
 #: src/exm-install-button.c:125
 msgid "Install…"
@@ -394,7 +395,7 @@ msgstr "_Изход…"
 
 #: src/exm-installed-page.blp:28
 msgid "Use Extensions"
-msgstr "Използване на разширения"
+msgstr "Използване на разширенията"
 
 #: src/exm-installed-page.blp:29
 msgid "Extensions can cause performance and stability issues"
@@ -403,7 +404,7 @@ msgstr ""
 
 #: src/exm-installed-page.blp:35 src/exm-upgrade-assistant.blp:135
 msgid "User-Installed Extensions"
-msgstr "Потребителски-Инсталирани разширения"
+msgstr "Инсталирани от потребителя разширения"
 
 #. Translators: Tooltip of the Select button in the user-installed extensions group
 #: src/exm-installed-page.blp:46 src/exm-window.c:602
@@ -416,11 +417,11 @@ msgstr "Системни разширения"
 
 #: src/exm-installed-page.blp:71
 msgid "Try a different search or search online"
-msgstr "Опитайте различно търсене или потърсете онлайн"
+msgstr "Опитайте с друга дума за търсене или потърсете онлайн"
 
 #: src/exm-installed-page.blp:78 src/exm-installed-page.blp:99
 msgid "_Search Online"
-msgstr "_Онлайн търсене"
+msgstr "_Търсене онлайн"
 
 #: src/exm-installed-page.blp:91 src/exm-upgrade-assistant.c:489
 msgid "No Extensions Installed"
@@ -428,22 +429,26 @@ msgstr "Няма инсталирани разширения"
 
 #: src/exm-installed-page.blp:92
 msgid "Search online to install extensions"
-msgstr "Търсете онлайн, за да инсталирате разширения"
+msgstr "Потърсете онлайн разширения за инсталиране"
+
+#: src/exm-installed-page.blp:118
+msgid "Uninstall…"
+msgstr "Деинсталиране…"
 
 #. Translators: '%d' = number of extensions that will be updated
 #: src/exm-installed-page.c:393
 #, c-format
 msgid "%d extension will be updated on next login"
 msgid_plural "%d extensions will be updated on next login"
-msgstr[0] "%d разширение ще бъде актуализирано при следващо влизане"
-msgstr[1] "%d разширения ще бъдат актуализирани при следващо влизане"
+msgstr[0] "%d разширение ще бъде актуализирано при следващото влизане"
+msgstr[1] "%d разширения ще бъдат актуализирани при следващото влизане"
 
 #: src/exm-rating.c:142
 #, c-format
 msgid "%i Star"
 msgid_plural "%i Stars"
-msgstr[0] "%i Звезда"
-msgstr[1] "%i Звезди"
+msgstr[0] "%i звезда"
+msgstr[1] "%i звезди"
 
 #. Translators: Button's tooltip to zoom out screenshots
 #: src/exm-screenshot-view.blp:37
@@ -463,17 +468,17 @@ msgstr "Преглеждания"
 #: src/exm-shortcuts-dialog.blp:9
 msgctxt "shortcuts dialog"
 msgid "Switch to Installed"
-msgstr "Превключване към инсталирани"
+msgstr "Преминаване към инсталираните"
 
 #: src/exm-shortcuts-dialog.blp:14
 msgctxt "shortcuts dialog"
 msgid "Switch to Browse"
-msgstr "Превключване към разглеждане"
+msgstr "Преминаване към разглеждане"
 
 #: src/exm-shortcuts-dialog.blp:20
 msgctxt "shortcuts dialog"
 msgid "Screenshot View"
-msgstr "Преглед на екранна снимка"
+msgstr "Изглед на екранната снимка"
 
 #: src/exm-shortcuts-dialog.blp:23
 msgctxt "shortcuts dialog"
@@ -488,7 +493,7 @@ msgstr "Намаляване"
 #: src/exm-shortcuts-dialog.blp:33
 msgctxt "shortcuts dialog"
 msgid "Reset Zoom"
-msgstr "Нулиране на мащаба"
+msgstr "Възстановяване на мащаба"
 
 #: src/exm-shortcuts-dialog.blp:39
 msgctxt "shortcuts dialog"
@@ -498,7 +503,7 @@ msgstr "Приложение"
 #: src/exm-shortcuts-dialog.blp:42
 msgctxt "shortcuts dialog"
 msgid "Toggle Search"
-msgstr "Превключване на търсенето"
+msgstr "Показване или скриване на търсенето"
 
 #: src/exm-shortcuts-dialog.blp:47
 msgctxt "shortcuts dialog"
@@ -508,12 +513,12 @@ msgstr "Клавишни комбинации"
 #: src/exm-shortcuts-dialog.blp:52
 msgctxt "shortcuts dialog"
 msgid "Close Window"
-msgstr "Затвори прозореца"
+msgstr "Затваряне на прозореца"
 
 #: src/exm-shortcuts-dialog.blp:57
 msgctxt "shortcuts dialog"
 msgid "Quit"
-msgstr "Напусни"
+msgstr "Изход"
 
 #: src/exm-upgrade-assistant.blp:11
 msgid "Upgrade Assistant"
@@ -521,11 +526,11 @@ msgstr "Помощник за надграждане"
 
 #: src/exm-upgrade-assistant.blp:65
 msgid "_Check Compatibility"
-msgstr "_Проверете съвместимостта"
+msgstr "_Проверка на съвместимостта"
 
 #: src/exm-upgrade-assistant.blp:145
 msgid "_Copy to Clipboard"
-msgstr "_Копирай в клипборда"
+msgstr "_Копиране в клипборда"
 
 #: src/exm-upgrade-assistant.c:192
 #, c-format
@@ -536,7 +541,7 @@ msgstr "Проверени %d/%d разширения"
 #: src/exm-upgrade-assistant.c:211
 #, c-format
 msgid "%d%% Compatible"
-msgstr "%d%% Съвместими"
+msgstr "Съвместими: %d%%"
 
 #: src/exm-upgrade-assistant.c:227
 #, c-format
@@ -551,13 +556,14 @@ msgstr ""
 #, c-format
 msgid "If you switch to GNOME %s now, all of your extensions should work"
 msgstr ""
-"Ако преминете към GNOME %s сега, всичките ви разширения трябва да работят"
+"Ако преминете към GNOME %s сега, всички ваши разширения би трябвало да "
+"работят"
 
 #: src/exm-upgrade-assistant.c:239
 #, c-format
 msgid "If you switch to GNOME %s now, %d of your extensions might not work"
 msgstr ""
-"Ако преминете към GNOME %s сега, %d от вашите разширения може да не работят"
+"Ако преминете към GNOME %s сега, %d от разширенията ви може да не работят"
 
 #. Translators: Icon's tooltip when an extension is compatible
 #: src/exm-upgrade-assistant.c:586
@@ -578,7 +584,7 @@ msgstr ""
 "Това разширение не се хоства на extensions.gnome.org. Неговата съвместимост "
 "не може да бъде определена."
 
-#: src/exm-upgrade-assistant.c:691
+#: src/exm-upgrade-assistant.c:692
 #, c-format
 msgid ""
 "You are currently running <b>GNOME %s</b>. Select a version of GNOME below "
@@ -593,7 +599,7 @@ msgstr "История на версиите"
 
 #: src/exm-versions-dialog.blp:25
 msgid "Loading Versions"
-msgstr "Зареждане на версии"
+msgstr "Зареждане на версиите"
 
 #: src/exm-versions-dialog.blp:34
 msgid "No Version History"
@@ -604,7 +610,7 @@ msgid "_Load More Versions"
 msgstr "_Зареждане на още версии"
 
 #. Translators: Tooltip on the installed-version indicator in the versions dialog
-#: src/exm-versions-dialog.c:240
+#: src/exm-versions-dialog.c:274
 msgid "Installed Version"
 msgstr "Инсталирана версия"
 
@@ -623,7 +629,7 @@ msgstr "Главно меню"
 
 #: src/exm-window.blp:88
 msgid "Search for installed extensions"
-msgstr "Търсене за инсталирани разширения"
+msgstr "Търсене сред инсталираните разширения"
 
 #: src/exm-window.blp:99
 msgctxt "Navigation"
@@ -635,47 +641,43 @@ msgctxt "Navigation"
 msgid "_Browse"
 msgstr "_Разглеждане"
 
-#: src/exm-window.blp:129
-msgid "Uninstall…"
-msgstr "Деинсталиране…"
-
-#: src/exm-window.blp:159
+#: src/exm-window.blp:144
 msgid "GNOME Shell Unavailable"
-msgstr "GNOME Shell не е наличен"
+msgstr "GNOME Shell не е достъпен"
 
-#: src/exm-window.blp:160
+#: src/exm-window.blp:145
 msgid "Log in to a GNOME session to manage extensions"
-msgstr "Влезте в GNOME сесия, за да управлявате разширения"
+msgstr "Влезте в сесия на GNOME, за да управлявате разширенията"
 
-#: src/exm-window.blp:169
+#: src/exm-window.blp:154
 msgid "_Discover GNOME"
-msgstr "_Открийте GNOME"
+msgstr "_Научете повече за GNOME"
 
-#: src/exm-window.blp:186
+#: src/exm-window.blp:171
 msgid "Sort _Enabled First"
-msgstr "Сортирай _Първо активирани"
+msgstr "Първо _активираните"
 
-#: src/exm-window.blp:192
+#: src/exm-window.blp:177
 msgid "_Show Unsupported"
-msgstr "_Покажи неподдържани"
+msgstr "_Показване на неподдържаните"
 
-#: src/exm-window.blp:199
+#: src/exm-window.blp:184
 msgid "_Upgrade Assistant"
 msgstr "_Помощник за надграждане"
 
-#: src/exm-window.blp:200
+#: src/exm-window.blp:185
 msgid "_Keyboard Shortcuts"
 msgstr "_Клавишни комбинации"
 
-#: src/exm-window.blp:201
+#: src/exm-window.blp:186
 msgid "_About Extension Manager"
-msgstr "_Относно мениджъра на разширения"
+msgstr "_Относно „Мениджър на разширения“"
 
-#: src/exm-window.blp:206
+#: src/exm-window.blp:191
 msgid "Uninstall Extension?"
 msgstr "Деинсталиране на разширение?"
 
-#: src/exm-window.blp:208
+#: src/exm-window.blp:193
 msgid ""
 "The extension's features and functionality will no longer be accessible. Are "
 "you sure you want to uninstall?"
@@ -683,23 +685,23 @@ msgstr ""
 "Характеристиките и функционалността на разширението вече няма да бъдат "
 "достъпни. Сигурни ли сте, че искате да деинсталирате?"
 
-#: src/exm-window.blp:214 src/exm-window.blp:225
+#: src/exm-window.blp:199 src/exm-window.blp:210
 msgid "_No"
 msgstr "_Не"
 
-#: src/exm-window.blp:215 src/exm-window.blp:226
+#: src/exm-window.blp:200 src/exm-window.blp:211
 msgid "_Yes"
 msgstr "_Да"
 
-#: src/exm-window.blp:220
+#: src/exm-window.blp:205
 msgid "Uninstall Extensions?"
 msgstr "Деинсталиране на разширения?"
 
-#: src/exm-window.blp:231
+#: src/exm-window.blp:216
 msgid "Unsupported Extension"
 msgstr "Неподдържано разширение"
 
-#: src/exm-window.blp:232
+#: src/exm-window.blp:217
 msgid ""
 "This extension does not support your GNOME Shell version. It may cause "
 "errors if installed."
@@ -707,13 +709,13 @@ msgstr ""
 "Това разширение не поддържа вашата версия на GNOME Shell. Може да причини "
 "грешки, ако е инсталирано."
 
-#: src/exm-window.blp:238
+#: src/exm-window.blp:223
 msgid "_Install Anyway"
 msgstr "_Инсталиране въпреки това"
 
-#: src/exm-window.blp:239
+#: src/exm-window.blp:224
 msgid "_Go Back"
-msgstr "_Върни се назад"
+msgstr "_Назад"
 
 #: src/exm-window.c:505
 msgid "_Details"
@@ -724,10 +726,10 @@ msgstr "_Подробности"
 #, c-format
 msgid "%u Selected"
 msgid_plural "%u Selected"
-msgstr[0] "%u избрано"
-msgstr[1] "%u избрани"
+msgstr[0] "Избрано: %u"
+msgstr[1] "Избрани: %u"
 
-#: src/exm-window.c:652
+#: src/exm-window.c:658
 #, c-format
 msgid ""
 "The extension's features and functionality will no longer be accessible. Are "
@@ -753,6 +755,9 @@ msgstr ""
 #: src/web/exm-request-handler.c:146
 msgid "Check your network status and try again"
 msgstr "Проверете състоянието на мрежата си и опитайте отново"
+
+#~ msgid "Remove Extension"
+#~ msgstr "Премахване на разширението"
 
 #~ msgid "Error"
 #~ msgstr "Грешка"

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extension-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/mjakeman/extension-manager/issues\n"
-"POT-Creation-Date: 2026-10-31 19:17+0100\n"
+"POT-Creation-Date: 2026-12-22 18:58+0000\n"
 "PO-Revision-Date: 2025-10-01 16:18+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/extension-"
@@ -98,7 +98,7 @@ msgstr "Nema instaliranih proširenja"
 
 #: src/exm-author-page.blp:159 src/exm-browse-page.blp:190
 #: src/exm-comment-dialog.blp:34 src/exm-detail-view.blp:61
-#: src/exm-detail-view.blp:499 src/exm-upgrade-assistant.blp:99
+#: src/exm-detail-view.blp:500 src/exm-upgrade-assistant.blp:99
 msgid "Connection Error"
 msgstr "Greška u vezi"
 
@@ -113,7 +113,7 @@ msgstr ""
 "Upišite ključnu riječ za pretraživanje proširenja za GNOME ljusku na "
 "'extensions.gnome.org'"
 
-#: src/exm-browse-page.blp:49 src/exm-browse-page.c:498
+#: src/exm-browse-page.blp:49 src/exm-browse-page.c:524
 msgid "Descending Order"
 msgstr "Silazni redoslijed"
 
@@ -155,15 +155,15 @@ msgstr "Ništa nije pronađeno"
 msgid "Try a different search"
 msgstr "Probajte drugačiju pretragu"
 
-#: src/exm-browse-page.c:493
+#: src/exm-browse-page.c:519
 msgid "Ascending Order"
 msgstr "Uzlazni redoslijed"
 
-#: src/exm-comment-dialog.blp:13 src/exm-detail-view.blp:456
+#: src/exm-comment-dialog.blp:13 src/exm-detail-view.blp:457
 msgid "Reviews and Comments"
 msgstr "Recenzije i komentari"
 
-#: src/exm-comment-dialog.blp:25 src/exm-detail-view.c:1054
+#: src/exm-comment-dialog.blp:25 src/exm-detail-view.c:1053
 #: src/exm-install-button.c:147
 msgid "Loading"
 msgstr "Učitavanje"
@@ -208,9 +208,9 @@ msgstr "Naziv"
 #. Translators: Button tooltip to remove an installed extension
 #: src/exm-detail-view.blp:190
 #, fuzzy
-#| msgid "Use Extensions"
-msgid "Remove Extension"
-msgstr "Koristi proširenja"
+#| msgid "Uninstall Extension?"
+msgid "Uninstall Extension"
+msgstr "Deinstalirati proširenje?"
 
 #. Translators: Button tooltip to open extension preferences
 #. Translators: Button's tooltip to open extension's preferences dialog
@@ -280,53 +280,56 @@ msgstr "Naslovna stranica"
 msgid "Donate"
 msgstr "Doniraj"
 
-#: src/exm-detail-view.blp:438
-msgid "View on Extensions"
+#. Translators: Title of a row under 'Links' that opens the extension's page on 'extensions.gnome.org'
+#: src/exm-detail-view.blp:439
+#, fuzzy
+#| msgid "View on Extensions"
+msgid "View on GNOME Extensions Website"
 msgstr "Pogledaj na stranici „Proširenja”"
 
-#: src/exm-detail-view.blp:479
+#: src/exm-detail-view.blp:480
 msgid "Reviews and comments are disabled for this extension"
 msgstr "Recenzije i komentari su isključeni za ovo proširenje"
 
-#: src/exm-detail-view.blp:522
+#: src/exm-detail-view.blp:523
 msgid "There are no reviews or comments"
 msgstr "Nema recenzija ili komentara"
 
-#: src/exm-detail-view.blp:551
+#: src/exm-detail-view.blp:552
 msgid "_Show All"
 msgstr "_Prikaži sve"
 
-#: src/exm-detail-view.c:561
+#: src/exm-detail-view.c:562
 msgid "Unlock Dialog"
 msgstr "Dijalog za otključavanje"
 
-#: src/exm-detail-view.c:562
+#: src/exm-detail-view.c:563
 msgid "GDM"
 msgstr "GDM"
 
-#: src/exm-detail-view.c:664 src/exm-detail-view.c:770
-#: src/exm-detail-view.c:948
+#: src/exm-detail-view.c:665 src/exm-detail-view.c:778
+#: src/exm-detail-view.c:959
 msgid "Unsupported"
 msgstr "Nepodržano"
 
-#: src/exm-detail-view.c:819
+#: src/exm-detail-view.c:830
 msgid "Unknown"
 msgstr "Napoznato"
 
 #. Translators: '%s' = extension name
-#: src/exm-detail-view.c:917
+#: src/exm-detail-view.c:928
 #, c-format
 msgid "%s Icon"
 msgstr "Ikona za %s"
 
 #. Translators: '%s' = extension name
-#: src/exm-detail-view.c:937
+#: src/exm-detail-view.c:948
 #, c-format
 msgid "%s Screenshot"
 msgstr "Snimka ekrana za %s"
 
 #. Success indicator
-#: src/exm-detail-view.c:1228 src/exm-error-dialog.c:126
+#: src/exm-detail-view.c:1227 src/exm-error-dialog.c:126
 #: src/exm-extension-error-dialog.c:82 src/exm-upgrade-assistant.c:350
 msgid "Copied"
 msgstr "Kopirano"
@@ -449,6 +452,12 @@ msgstr "Nema instaliranih proširenja"
 #: src/exm-installed-page.blp:92
 msgid "Search online to install extensions"
 msgstr "Tražite online za instaliranje proširenja"
+
+#: src/exm-installed-page.blp:118
+#, fuzzy
+#| msgid "Install…"
+msgid "Uninstall…"
+msgstr "Instaliraj…"
 
 #. Translators: '%d' = number of extensions that will be updated
 #: src/exm-installed-page.c:393
@@ -599,7 +608,7 @@ msgstr ""
 "Ovo proširenje nije objavljeno na extensions.gnome.org. Njegova "
 "kompatibilnost se ne može odrediti."
 
-#: src/exm-upgrade-assistant.c:691
+#: src/exm-upgrade-assistant.c:692
 #, c-format
 msgid ""
 "You are currently running <b>GNOME %s</b>. Select a version of GNOME below "
@@ -631,7 +640,7 @@ msgid "_Load More Versions"
 msgstr "_Učitaj više rezultata"
 
 #. Translators: Tooltip on the installed-version indicator in the versions dialog
-#: src/exm-versions-dialog.c:240
+#: src/exm-versions-dialog.c:274
 #, fuzzy
 #| msgid "User-Installed Extensions"
 msgid "Installed Version"
@@ -664,51 +673,45 @@ msgctxt "Navigation"
 msgid "_Browse"
 msgstr "_Pretraga"
 
-#: src/exm-window.blp:129
-#, fuzzy
-#| msgid "Install…"
-msgid "Uninstall…"
-msgstr "Instaliraj…"
-
-#: src/exm-window.blp:159
+#: src/exm-window.blp:144
 msgid "GNOME Shell Unavailable"
 msgstr ""
 
-#: src/exm-window.blp:160
+#: src/exm-window.blp:145
 msgid "Log in to a GNOME session to manage extensions"
 msgstr ""
 
-#: src/exm-window.blp:169
+#: src/exm-window.blp:154
 msgid "_Discover GNOME"
 msgstr ""
 
-#: src/exm-window.blp:186
+#: src/exm-window.blp:171
 msgid "Sort _Enabled First"
 msgstr "_Razvrstaj najprije omogućena"
 
-#: src/exm-window.blp:192
+#: src/exm-window.blp:177
 #, fuzzy
 #| msgid "_Show Unsupported"
 msgid "_Show Unsupported"
 msgstr "_Prikaži nepodržana"
 
-#: src/exm-window.blp:199
+#: src/exm-window.blp:184
 msgid "_Upgrade Assistant"
 msgstr "Po_moćnik nadogradnje"
 
-#: src/exm-window.blp:200
+#: src/exm-window.blp:185
 msgid "_Keyboard Shortcuts"
 msgstr "_Tipkovni prečaci"
 
-#: src/exm-window.blp:201
+#: src/exm-window.blp:186
 msgid "_About Extension Manager"
 msgstr "_Informacije o „Upravljač proširenja”"
 
-#: src/exm-window.blp:206
+#: src/exm-window.blp:191
 msgid "Uninstall Extension?"
 msgstr "Deinstalirati proširenje?"
 
-#: src/exm-window.blp:208
+#: src/exm-window.blp:193
 msgid ""
 "The extension's features and functionality will no longer be accessible. Are "
 "you sure you want to uninstall?"
@@ -716,25 +719,25 @@ msgstr ""
 "Značajke i funkcije proširenja više neće biti dostupne. Jeste li sigurni da "
 "želite deinstalirati proširenje?"
 
-#: src/exm-window.blp:214 src/exm-window.blp:225
+#: src/exm-window.blp:199 src/exm-window.blp:210
 msgid "_No"
 msgstr "_Ne"
 
-#: src/exm-window.blp:215 src/exm-window.blp:226
+#: src/exm-window.blp:200 src/exm-window.blp:211
 msgid "_Yes"
 msgstr "_Da"
 
-#: src/exm-window.blp:220
+#: src/exm-window.blp:205
 #, fuzzy
 #| msgid "Uninstall Extension?"
 msgid "Uninstall Extensions?"
 msgstr "Deinstalirati proširenje?"
 
-#: src/exm-window.blp:231
+#: src/exm-window.blp:216
 msgid "Unsupported Extension"
 msgstr "Nepodržana proširenja"
 
-#: src/exm-window.blp:232
+#: src/exm-window.blp:217
 msgid ""
 "This extension does not support your GNOME Shell version. It may cause "
 "errors if installed."
@@ -742,11 +745,11 @@ msgstr ""
 "Ovo proširenje ne podržava vašu inačicu GNOME ljuske. Može prouzročiti "
 "greške ako se instalira."
 
-#: src/exm-window.blp:238
+#: src/exm-window.blp:223
 msgid "_Install Anyway"
 msgstr "_Svejedno instaliraj"
 
-#: src/exm-window.blp:239
+#: src/exm-window.blp:224
 msgid "_Go Back"
 msgstr "_Idi natrag"
 
@@ -763,7 +766,7 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-#: src/exm-window.c:652
+#: src/exm-window.c:658
 #, fuzzy, c-format
 #| msgid ""
 #| "The extension's features and functionality will no longer be accessible. "
@@ -795,6 +798,11 @@ msgstr ""
 #: src/web/exm-request-handler.c:146
 msgid "Check your network status and try again"
 msgstr "Provjerite stanje mreže i pokušajte ponovo"
+
+#, fuzzy
+#~| msgid "Use Extensions"
+#~ msgid "Remove Extension"
+#~ msgstr "Koristi proširenja"
 
 #~ msgid "Error"
 #~ msgstr "Greška"

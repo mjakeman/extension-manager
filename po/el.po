@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: extension-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/mjakeman/extension-manager/issues\n"
-"POT-Creation-Date: 2026-10-31 19:17+0100\n"
+"POT-Creation-Date: 2026-12-22 18:58+0000\n"
 "PO-Revision-Date: 2025-08-14 17:21+0000\n"
 "Last-Translator: Óscar Fernández Díaz "
 "<42654671+oscfdezdz@users.noreply.github.com>\n"
@@ -102,7 +102,7 @@ msgstr "Δεν έχουν εγκατασταθεί επεκτάσεις χρήσ
 
 #: src/exm-author-page.blp:159 src/exm-browse-page.blp:190
 #: src/exm-comment-dialog.blp:34 src/exm-detail-view.blp:61
-#: src/exm-detail-view.blp:499 src/exm-upgrade-assistant.blp:99
+#: src/exm-detail-view.blp:500 src/exm-upgrade-assistant.blp:99
 msgid "Connection Error"
 msgstr "Σφάλμα σύνδεσης"
 
@@ -117,7 +117,7 @@ msgstr ""
 "Εισάγετε μια λέξη-κλειδί για να αναζητήσετε στο 'extensions.gnome.org' για "
 "GNOME Shell Extensions"
 
-#: src/exm-browse-page.blp:49 src/exm-browse-page.c:498
+#: src/exm-browse-page.blp:49 src/exm-browse-page.c:524
 msgid "Descending Order"
 msgstr ""
 
@@ -159,15 +159,15 @@ msgstr "Δεν βρεθήκαν αποτελέσματα"
 msgid "Try a different search"
 msgstr "Δοκιμάστε μια διαφορετική αναζήτηση"
 
-#: src/exm-browse-page.c:493
+#: src/exm-browse-page.c:519
 msgid "Ascending Order"
 msgstr ""
 
-#: src/exm-comment-dialog.blp:13 src/exm-detail-view.blp:456
+#: src/exm-comment-dialog.blp:13 src/exm-detail-view.blp:457
 msgid "Reviews and Comments"
 msgstr "Κριτικές και σχόλια"
 
-#: src/exm-comment-dialog.blp:25 src/exm-detail-view.c:1054
+#: src/exm-comment-dialog.blp:25 src/exm-detail-view.c:1053
 #: src/exm-install-button.c:147
 msgid "Loading"
 msgstr "Φόρτωση"
@@ -212,9 +212,9 @@ msgstr "Όνομα"
 #. Translators: Button tooltip to remove an installed extension
 #: src/exm-detail-view.blp:190
 #, fuzzy
-#| msgid "Use Extensions"
-msgid "Remove Extension"
-msgstr "Χρήση επεκτάσεων"
+#| msgid "Uninstall Extension?"
+msgid "Uninstall Extension"
+msgstr "Απεγκατάσταση Επέκτασης?"
 
 #. Translators: Button tooltip to open extension preferences
 #. Translators: Button's tooltip to open extension's preferences dialog
@@ -284,53 +284,56 @@ msgstr "Αρχική Σελίδα"
 msgid "Donate"
 msgstr "Δωρεά"
 
-#: src/exm-detail-view.blp:438
-msgid "View on Extensions"
+#. Translators: Title of a row under 'Links' that opens the extension's page on 'extensions.gnome.org'
+#: src/exm-detail-view.blp:439
+#, fuzzy
+#| msgid "View on Extensions"
+msgid "View on GNOME Extensions Website"
 msgstr "Δείτε στης Επεκτάσεις"
 
-#: src/exm-detail-view.blp:479
+#: src/exm-detail-view.blp:480
 msgid "Reviews and comments are disabled for this extension"
 msgstr "Οι κριτικές και τα σχόλια είναι απενεργοποιημένα για αυτή την επέκταση"
 
-#: src/exm-detail-view.blp:522
+#: src/exm-detail-view.blp:523
 msgid "There are no reviews or comments"
 msgstr "Δεν υπάρχουν κριτικές ή σχόλια"
 
-#: src/exm-detail-view.blp:551
+#: src/exm-detail-view.blp:552
 msgid "_Show All"
 msgstr "_Εμφάνιση όλων"
 
-#: src/exm-detail-view.c:561
+#: src/exm-detail-view.c:562
 msgid "Unlock Dialog"
 msgstr "Διάλογος ξεκλειδώματος"
 
-#: src/exm-detail-view.c:562
+#: src/exm-detail-view.c:563
 msgid "GDM"
 msgstr "ΔΟG"
 
-#: src/exm-detail-view.c:664 src/exm-detail-view.c:770
-#: src/exm-detail-view.c:948
+#: src/exm-detail-view.c:665 src/exm-detail-view.c:778
+#: src/exm-detail-view.c:959
 msgid "Unsupported"
 msgstr "Δεν Υποστηρίζεται"
 
-#: src/exm-detail-view.c:819
+#: src/exm-detail-view.c:830
 msgid "Unknown"
 msgstr "Άγνωστο"
 
 #. Translators: '%s' = extension name
-#: src/exm-detail-view.c:917
+#: src/exm-detail-view.c:928
 #, c-format
 msgid "%s Icon"
 msgstr "Εικονίδιο %s"
 
 #. Translators: '%s' = extension name
-#: src/exm-detail-view.c:937
+#: src/exm-detail-view.c:948
 #, c-format
 msgid "%s Screenshot"
 msgstr "%s Στιγμιότυπο οθόνης"
 
 #. Success indicator
-#: src/exm-detail-view.c:1228 src/exm-error-dialog.c:126
+#: src/exm-detail-view.c:1227 src/exm-error-dialog.c:126
 #: src/exm-extension-error-dialog.c:82 src/exm-upgrade-assistant.c:350
 msgid "Copied"
 msgstr "Αντιγραμμένο"
@@ -460,6 +463,12 @@ msgstr "Δεν έχουν εγκατασταθεί επεκτάσεις χρήσ
 #| msgid "Search for installed extensions"
 msgid "Search online to install extensions"
 msgstr "Αναζήτηση για εγκατεστημένες επεκτάσεις"
+
+#: src/exm-installed-page.blp:118
+#, fuzzy
+#| msgid "Install…"
+msgid "Uninstall…"
+msgstr "Εγκατάσταση…"
 
 #. Translators: '%d' = number of extensions that will be updated
 #: src/exm-installed-page.c:393
@@ -619,7 +628,7 @@ msgstr ""
 "Αυτή η επέκταση δεν φιλοξενείται στο extensions.gnome.org. Η συμβατότητά της "
 "δεν μπορεί να προσδιοριστεί."
 
-#: src/exm-upgrade-assistant.c:691
+#: src/exm-upgrade-assistant.c:692
 #, c-format
 msgid ""
 "You are currently running <b>GNOME %s</b>. Select a version of GNOME below "
@@ -651,7 +660,7 @@ msgid "_Load More Versions"
 msgstr "_Φόρτωση περισσότερων αποτελεσμάτων"
 
 #. Translators: Tooltip on the installed-version indicator in the versions dialog
-#: src/exm-versions-dialog.c:240
+#: src/exm-versions-dialog.c:274
 #, fuzzy
 #| msgid "User-Installed Extensions"
 msgid "Installed Version"
@@ -684,51 +693,45 @@ msgctxt "Navigation"
 msgid "_Browse"
 msgstr "_Περιήγηση"
 
-#: src/exm-window.blp:129
-#, fuzzy
-#| msgid "Install…"
-msgid "Uninstall…"
-msgstr "Εγκατάσταση…"
-
-#: src/exm-window.blp:159
+#: src/exm-window.blp:144
 msgid "GNOME Shell Unavailable"
 msgstr ""
 
-#: src/exm-window.blp:160
+#: src/exm-window.blp:145
 msgid "Log in to a GNOME session to manage extensions"
 msgstr ""
 
-#: src/exm-window.blp:169
+#: src/exm-window.blp:154
 msgid "_Discover GNOME"
 msgstr ""
 
-#: src/exm-window.blp:186
+#: src/exm-window.blp:171
 msgid "Sort _Enabled First"
 msgstr "Ταξινόμηση Πρώτα _Ενεργοποιημένων Επεκτάσεων"
 
-#: src/exm-window.blp:192
+#: src/exm-window.blp:177
 #, fuzzy
 #| msgid "_Show Unsupported"
 msgid "_Show Unsupported"
 msgstr "_Εμφάνιση Μη-Υποστηριζόμενων"
 
-#: src/exm-window.blp:199
+#: src/exm-window.blp:184
 msgid "_Upgrade Assistant"
 msgstr "_Βοηθός Αναβάθμισης"
 
-#: src/exm-window.blp:200
+#: src/exm-window.blp:185
 msgid "_Keyboard Shortcuts"
 msgstr "_Συντομεύσεις πληκτρολογίου"
 
-#: src/exm-window.blp:201
+#: src/exm-window.blp:186
 msgid "_About Extension Manager"
 msgstr "_Περί Διαχειριστή Επεκτάσεων"
 
-#: src/exm-window.blp:206
+#: src/exm-window.blp:191
 msgid "Uninstall Extension?"
 msgstr "Απεγκατάσταση Επέκτασης?"
 
-#: src/exm-window.blp:208
+#: src/exm-window.blp:193
 msgid ""
 "The extension's features and functionality will no longer be accessible. Are "
 "you sure you want to uninstall?"
@@ -736,25 +739,25 @@ msgstr ""
 "Τα χαρακτηριστικά και η λειτουργικότητα της επέκτασης δε θα είναι πλέον "
 "διαθέσιμα. Είστε σίγουροι πως θέλετε να απεγκατασταθεί;"
 
-#: src/exm-window.blp:214 src/exm-window.blp:225
+#: src/exm-window.blp:199 src/exm-window.blp:210
 msgid "_No"
 msgstr "_Όχι"
 
-#: src/exm-window.blp:215 src/exm-window.blp:226
+#: src/exm-window.blp:200 src/exm-window.blp:211
 msgid "_Yes"
 msgstr "_Ναι"
 
-#: src/exm-window.blp:220
+#: src/exm-window.blp:205
 #, fuzzy
 #| msgid "Uninstall Extension?"
 msgid "Uninstall Extensions?"
 msgstr "Απεγκατάσταση Επέκτασης?"
 
-#: src/exm-window.blp:231
+#: src/exm-window.blp:216
 msgid "Unsupported Extension"
 msgstr "Μη-υποστηριζόμενη Επέκταση"
 
-#: src/exm-window.blp:232
+#: src/exm-window.blp:217
 msgid ""
 "This extension does not support your GNOME Shell version. It may cause "
 "errors if installed."
@@ -762,11 +765,11 @@ msgstr ""
 "Αυτή η επέκταση δεν υποστηρίζεται από την τρέχουσα έκδοση GNOME του "
 "συστήματός σας. Μπορεί να προκαλέσει προβλήματα αν εγκατασταθεί."
 
-#: src/exm-window.blp:238
+#: src/exm-window.blp:223
 msgid "_Install Anyway"
 msgstr "_Εγκατάσταση Ούτως ή Άλλως"
 
-#: src/exm-window.blp:239
+#: src/exm-window.blp:224
 msgid "_Go Back"
 msgstr "_Επιστροφή"
 
@@ -782,7 +785,7 @@ msgid_plural "%u Selected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/exm-window.c:652
+#: src/exm-window.c:658
 #, fuzzy, c-format
 #| msgid ""
 #| "The extension's features and functionality will no longer be accessible. "
@@ -811,6 +814,11 @@ msgstr ""
 #: src/web/exm-request-handler.c:146
 msgid "Check your network status and try again"
 msgstr "Ελέγξτε την κατάσταση του δικτύου σας και δοκιμάστε ξανά"
+
+#, fuzzy
+#~| msgid "Use Extensions"
+#~ msgid "Remove Extension"
+#~ msgstr "Χρήση επεκτάσεων"
 
 #~ msgid "Error"
 #~ msgstr "Σφάλμα"
