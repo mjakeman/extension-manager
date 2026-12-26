@@ -32,6 +32,7 @@
 #include "exm-types.h"
 #include "exm-upgrade-assistant.h"
 #include "local/exm-extension.h"
+#include "local/exm-extension-settings.h"
 #include "local/exm-manager.h"
 
 #include <glib/gi18n.h>
@@ -62,6 +63,8 @@ struct _ExmWindow
     AdwAlertDialog       *remove_dialog;
     AdwAlertDialog       *unsupported_dialog;
     AdwAlertDialog       *select_remove_dialog;
+    GtkCheckButton       *remove_settings_check;
+    GtkCheckButton       *select_remove_settings_check;
 };
 
 G_DEFINE_TYPE (ExmWindow, exm_window, ADW_TYPE_APPLICATION_WINDOW)
@@ -197,6 +200,7 @@ typedef struct
 {
     ExmManager *manager;
     ExmExtension *extension;
+    GtkCheckButton *settings_check;
 } RemoveDialogData;
 
 static void
@@ -207,10 +211,12 @@ extension_remove_dialog_response (AdwAlertDialog   *dialog,
     const char *response = adw_alert_dialog_choose_finish (dialog, result);
 
     if (g_strcmp0 (response, "yes") == 0)
-        exm_manager_remove_extension (data->manager, data->extension);
+        exm_manager_remove_extension (data->manager, data->extension,
+                                      gtk_check_button_get_active (data->settings_check));
 
     g_clear_pointer (&data->manager, g_object_unref);
     g_clear_pointer (&data->extension, g_object_unref);
+    g_clear_pointer (&data->settings_check, g_object_unref);
     g_free (data);
 }
 
@@ -222,6 +228,8 @@ extension_remove (GtkWidget  *widget,
     ExmWindow *self;
     ExmExtension *extension;
     gchar *uuid;
+    g_autofree gchar *path = NULL;
+    g_auto (GStrv) settings_paths = NULL;
 
     self = EXM_WINDOW (widget);
     g_variant_get (param, "s", &uuid);
@@ -232,9 +240,16 @@ extension_remove (GtkWidget  *widget,
     if (!extension)
         return;
 
+    // Only offer to delete settings if the extension has any
+    g_object_get (extension, "path", &path, NULL);
+    settings_paths = exm_extension_settings_get_paths (path);
+    gtk_check_button_set_active (self->remove_settings_check, FALSE);
+    gtk_widget_set_visible (GTK_WIDGET (self->remove_settings_check), settings_paths != NULL);
+
     RemoveDialogData *data = g_new0 (RemoveDialogData, 1);
     data->manager = g_object_ref (self->manager);
     data->extension = extension;
+    data->settings_check = g_object_ref (self->remove_settings_check);
 
     adw_alert_dialog_choose (self->remove_dialog, widget, NULL,
                              (GAsyncReadyCallback) extension_remove_dialog_response, data);
@@ -634,7 +649,8 @@ on_uninstall_confirm_response (AdwAlertDialog  *dialog G_GNUC_UNUSED,
                                                            result);
     if (g_strcmp0 (response, "yes") == 0)
     {
-        exm_installed_page_uninstall_selected (data->window->installed_page);
+        exm_installed_page_uninstall_selected (data->window->installed_page,
+                                               gtk_check_button_get_active (data->window->select_remove_settings_check));
         g_object_set (data->window->installed_page, "selection-mode", FALSE, NULL);
     }
     g_free (data);
@@ -661,6 +677,8 @@ uninstall_selected (GtkWidget  *widget,
                   "accessible. Are you sure you want to uninstall %u extensions?", n), n);
     adw_alert_dialog_set_body (self->select_remove_dialog, body);
     g_free (body);
+
+    gtk_check_button_set_active (self->select_remove_settings_check, FALSE);
 
     data = g_new0 (SelectRemoveData, 1);
     data->window = self;
@@ -826,6 +844,8 @@ exm_window_class_init (ExmWindowClass *klass)
     gtk_widget_class_bind_template_child (widget_class, ExmWindow, remove_dialog);
     gtk_widget_class_bind_template_child (widget_class, ExmWindow, unsupported_dialog);
     gtk_widget_class_bind_template_child (widget_class, ExmWindow, select_remove_dialog);
+    gtk_widget_class_bind_template_child (widget_class, ExmWindow, remove_settings_check);
+    gtk_widget_class_bind_template_child (widget_class, ExmWindow, select_remove_settings_check);
 
     gtk_widget_class_bind_template_callback (widget_class, on_visible_page_changed);
     gtk_widget_class_bind_template_callback (widget_class, on_cancel_selection_clicked);

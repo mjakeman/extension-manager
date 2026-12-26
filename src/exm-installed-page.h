@@ -31,6 +31,7 @@ G_BEGIN_DECLS
 G_DECLARE_FINAL_TYPE (ExmInstalledPage, exm_installed_page, EXM, INSTALLED_PAGE, GtkWidget)
 
 ExmInstalledPage *exm_installed_page_new                 (void);
-void              exm_installed_page_uninstall_selected  (ExmInstalledPage *self);
+void              exm_installed_page_uninstall_selected  (ExmInstalledPage *self,
+                                                          gboolean          reset_settings);
 
 G_END_DECLS

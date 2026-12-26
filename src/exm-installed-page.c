@@ -611,7 +611,8 @@ on_page_selection_changed (GSimpleAction    *action G_GNUC_UNUSED,
 }
 
 void
-exm_installed_page_uninstall_selected (ExmInstalledPage *self)
+exm_installed_page_uninstall_selected (ExmInstalledPage *self,
+                                       gboolean          reset_settings)
 {
     GHashTableIter iter;
     gpointer key;
@@ -624,7 +625,7 @@ exm_installed_page_uninstall_selected (ExmInstalledPage *self)
         ExmExtension *ext = exm_manager_get_by_uuid (self->manager, (const char *) key);
         if (ext)
         {
-            exm_manager_remove_extension (self->manager, ext);
+            exm_manager_remove_extension (self->manager, ext, reset_settings);
             g_object_unref (ext);
         }
     }

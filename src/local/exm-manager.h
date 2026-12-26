@@ -38,7 +38,8 @@ void          exm_manager_enable_extension  (ExmManager           *manager,
 void          exm_manager_disable_extension (ExmManager           *manager,
                                              ExmExtension         *extension);
 void          exm_manager_remove_extension  (ExmManager           *self,
-                                             ExmExtension         *extension);
+                                             ExmExtension         *extension,
+                                             gboolean              reset_settings);
 void          exm_manager_open_prefs        (ExmManager           *self,
                                              ExmExtension         *extension);
 void          exm_manager_check_for_updates (ExmManager           *self);
