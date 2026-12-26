@@ -21,6 +21,7 @@
 
 #include "exm-manager.h"
 
+#include "exm-extension-settings.h"
 #include "shell-dbus-interface.h"
 
 #include "../exm-types.h"
@@ -158,6 +159,7 @@ typedef struct
 {
     ExmExtension *extension;
     ExmManager *manager;
+    gchar **settings_paths;
 } ExmCallbackData;
 
 static ExmCallbackData *
@@ -181,6 +183,7 @@ free_callback_data (ExmCallbackData *data)
 
     g_clear_object (&data->manager);
     g_clear_object (&data->extension);
+    g_clear_pointer (&data->settings_paths, g_strfreev);
 
     g_slice_free (ExmCallbackData, data);
 }
@@ -291,6 +294,23 @@ exm_manager_disable_extension (ExmManager   *self,
 }
 
 static void
+reset_settings_done (GDBusConnection *connection,
+                     GAsyncResult    *res,
+                     ExmCallbackData *data)
+{
+    g_autoptr (GError) error = NULL;
+
+    if (!exm_extension_settings_reset_finish (connection, res, &error))
+    {
+        g_autofree gchar *uuid = NULL;
+        g_object_get (data->extension, "uuid", &uuid, NULL);
+        notify_error (data->manager, "Could not delete settings of extension '%s': %s\n", uuid, error->message);
+    }
+
+    free_callback_data (data);
+}
+
+static void
 remove_extension_done (ShellExtensions *proxy,
                        GAsyncResult    *res,
                        ExmCallbackData *data)
@@ -312,6 +332,14 @@ remove_extension_done (ShellExtensions *proxy,
             notify_error (data->manager, "Could not remove extension '%s': unknown failure", uuid);
         }
     }
+    else if (data->settings_paths)
+    {
+        exm_extension_settings_reset_async (g_dbus_proxy_get_connection (G_DBUS_PROXY (proxy)),
+                                            (const gchar * const *) data->settings_paths,
+                                            (GAsyncReadyCallback) reset_settings_done,
+                                            data);
+        return;
+    }
 
     g_clear_error (&error);
     free_callback_data (data);
@@ -319,9 +347,12 @@ remove_extension_done (ShellExtensions *proxy,
 
 void
 exm_manager_remove_extension (ExmManager   *self,
-                              ExmExtension *extension)
+                              ExmExtension *extension,
+                              gboolean      reset_settings)
 {
     g_autofree gchar *uuid = NULL;
+    g_autofree gchar *path = NULL;
+    ExmCallbackData *data;
 
     if (self->proxy == NULL)
     {
@@ -329,13 +360,19 @@ exm_manager_remove_extension (ExmManager   *self,
         return;
     }
 
-    g_object_get (extension, "uuid", &uuid, NULL);
+    g_object_get (extension, "uuid", &uuid, "path", &path, NULL);
+
+    data = create_callback_data (self, extension);
+
+    // The schemas are deleted along with the extension, so read them now
+    if (reset_settings)
+        data->settings_paths = exm_extension_settings_get_paths (path);
 
     shell_extensions_call_uninstall_extension (self->proxy,
                                                uuid,
                                                NULL,
                                                (GAsyncReadyCallback) remove_extension_done,
-                                               create_callback_data (self, extension));
+                                               data);
 }
 
 static void

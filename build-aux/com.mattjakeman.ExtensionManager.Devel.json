@@ -13,6 +13,7 @@
         "--socket=wayland",
         "--talk-name=org.gnome.Shell.Extensions",
         "--talk-name=org.gnome.SessionManager",
+        "--talk-name=ca.desrt.dconf",
         "--filesystem=~/.local/share/gnome-shell/extensions"
     ],
     "cleanup" : [

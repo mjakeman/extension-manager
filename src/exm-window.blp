@@ -195,6 +195,12 @@ Adw.AlertDialog remove_dialog {
   default-response: "no";
   close-response: "no";
 
+  extra-child: CheckButton remove_settings_check {
+    label: _("Also _delete settings");
+    use-underline: true;
+    halign: center;
+  };
+
   responses [
     no: _("_No"),
     yes: _("_Yes") destructive,
@@ -205,6 +211,12 @@ Adw.AlertDialog select_remove_dialog {
   heading: _("Uninstall Extensions?");
   default-response: "no";
   close-response: "no";
+
+  extra-child: CheckButton select_remove_settings_check {
+    label: _("Also _delete settings");
+    use-underline: true;
+    halign: center;
+  };
 
   responses [
     no: _("_No"),
