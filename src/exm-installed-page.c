@@ -465,6 +465,14 @@ on_extensions_changed (GListModel       *model,
     if (extension == NULL)
         return;
 
+    // The custom sorter cannot see state changes, so re-emit the item
+    // to force a re-sort. This must happen regardless of focus: when
+    // the global toggle flips every extension at once, focus may be
+    // lost partway through the burst of state changes, and bailing
+    // out here would leave the list in alphabetical order.
+    if (g_list_store_find_with_equal_func (G_LIST_STORE (model), extension, (GEqualFunc)is_extension_equal, &position))
+        g_list_model_items_changed (model, position, 1, 1);
+
     GtkRoot *toplevel = gtk_widget_get_root (GTK_WIDGET (self));
     if (toplevel == NULL)
     {
@@ -479,8 +487,16 @@ on_extensions_changed (GListModel       *model,
         return;
     }
 
-    if (g_list_store_find_with_equal_func (G_LIST_STORE (model), extension, (GEqualFunc)is_extension_equal, &position))
-        g_list_model_items_changed (model, position, 1, 1);
+    // Only restore focus if it was inside one of the extension lists.
+    // Otherwise (e.g. the global toggle) stealing focus to a row both
+    // surprises the user and loses focus when the row is recreated.
+    if (!gtk_widget_is_ancestor (focused_widget, GTK_WIDGET (self->user_prefs_group))
+        && !gtk_widget_is_ancestor (focused_widget, GTK_WIDGET (self->system_prefs_group))
+        && !gtk_widget_is_ancestor (focused_widget, GTK_WIDGET (self->search_prefs_group)))
+    {
+        g_object_unref (extension);
+        return;
+    }
 
     if (gtk_widget_has_focus (focused_widget)
         && gtk_widget_get_child_visible (GTK_WIDGET (self)))
