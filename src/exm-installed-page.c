@@ -56,6 +56,8 @@ struct _ExmInstalledPage
     GListModel *bound_model;
     guint signal_id;
 
+    guint updates_banner_timeout_id;
+
     gboolean selection_mode;
     guint n_selected;
     GHashTable *selected_uuids;
@@ -113,6 +115,7 @@ exm_installed_page_finalize (GObject *object)
     g_clear_object (&self->system_filtered_model);
     g_clear_object (&self->search_filter);
     g_clear_object (&self->search_list_model);
+    g_clear_handle_id (&self->updates_banner_timeout_id, g_source_remove);
     g_clear_pointer (&self->search_query, g_free);
     g_clear_pointer (&self->selected_uuids, g_hash_table_unref);
 
@@ -377,6 +380,7 @@ bind_list_box (GListModel       *model,
 static guint
 show_updates_banner (ExmInstalledPage *self)
 {
+    self->updates_banner_timeout_id = 0;
     adw_banner_set_revealed (self->updates_banner, TRUE);
 
     return G_SOURCE_REMOVE;
@@ -389,6 +393,15 @@ on_updates_available (ExmManager       *manager G_GNUC_UNUSED,
 {
     char *label;
 
+    if (n_updates == 0)
+    {
+        // No pending updates (anymore): hide the banner and
+        // cancel any pending reveal
+        g_clear_handle_id (&self->updates_banner_timeout_id, g_source_remove);
+        adw_banner_set_revealed (self->updates_banner, FALSE);
+        return;
+    }
+
     // Translators: '%d' = number of extensions that will be updated
     label = g_strdup_printf(ngettext("%d extension will be updated on next login",
                                      "%d extensions will be updated on next login",
@@ -398,7 +411,8 @@ on_updates_available (ExmManager       *manager G_GNUC_UNUSED,
     g_free (label);
 
     // Short delay to draw user attention
-    g_timeout_add (500, G_SOURCE_FUNC (show_updates_banner), self);
+    if (self->updates_banner_timeout_id == 0)
+        self->updates_banner_timeout_id = g_timeout_add (500, G_SOURCE_FUNC (show_updates_banner), self);
 }
 
 static gboolean

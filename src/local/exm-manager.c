@@ -517,16 +517,18 @@ list_model_get_number_of_updates (GListModel *model)
 static guint
 notify_extension_updates (ExmManager *self)
 {
-    // Checks for updates in the background and if found then
-    // emits the 'updates-available' signal with the number of updates
+    // Checks for updates in the background and emits the
+    // 'updates-available' signal with the number of updates.
+    // This is emitted even when the number is zero, so that
+    // listeners can clear any state left over from a previous
+    // count (e.g. after uninstalling the only updated extension)
     int n_updates = 0;
 
     n_updates += list_model_get_number_of_updates (self->ext_model);
 
     g_info ("There are %d new updates available.", n_updates);
 
-    if (n_updates > 0)
-        g_signal_emit (G_OBJECT (self), signals [SIGNAL_UPDATES_AVAILABLE], 0, n_updates);
+    g_signal_emit (G_OBJECT (self), signals [SIGNAL_UPDATES_AVAILABLE], 0, n_updates);
 
     self->update_callback_id = 0;
 
@@ -956,6 +958,7 @@ on_state_changed (ShellExtensions *object G_GNUC_UNUSED,
     if (is_new)
     {
         g_list_store_insert_sorted (list_store, extension, (GCompareDataFunc)compare_extension, NULL);
+        queue_notify_extension_updates (self);
         g_object_unref (extension);
         return;
     }
@@ -967,6 +970,10 @@ on_state_changed (ShellExtensions *object G_GNUC_UNUSED,
         if (g_list_store_find_with_equal_func (list_store, extension, (GEqualFunc)is_extension_equal, &position))
             g_list_store_remove (list_store, position);
 
+        // The removed extension may have had a pending update,
+        // so the number of updates may have decreased
+        queue_notify_extension_updates (self);
+
         g_object_unref (extension);
         return;
     }
@@ -975,15 +982,10 @@ on_state_changed (ShellExtensions *object G_GNUC_UNUSED,
     if (g_list_store_find_with_equal_func (list_store, extension, (GEqualFunc)is_extension_equal, &position))
         g_list_model_items_changed (G_LIST_MODEL (list_store), position, 0, 0);
 
-    // If the extension that has changed has an update, then
-    // one or more extensions have updates available. Lazily
-    // check the exact number and emit the 'updates-available'
-    // signal.
-    gboolean has_update;
-    g_object_get (extension, "has-update", &has_update, NULL);
-
-    if (has_update)
-        queue_notify_extension_updates (self);
+    // The extension that has changed may have gained or lost
+    // a pending update. Lazily check the exact number and emit
+    // the 'updates-available' signal.
+    queue_notify_extension_updates (self);
 
     g_object_unref (extension);
 }
