@@ -169,13 +169,9 @@ exm_extension_row_set_property (GObject      *object,
                 gtk_widget_set_visible (prefix_box, new_mode);
             }
 
-            if (self->prefs_btn)
-            {
-                gboolean show_prefs = FALSE;
-                if (!new_mode && self->extension)
-                    g_object_get (self->extension, "has-prefs", &show_prefs, NULL);
-                gtk_widget_set_visible (GTK_WIDGET (self->prefs_btn), show_prefs);
-            }
+            /* prefs_btn visibility is owned by the template binding
+             * (has-prefs && !selection-mode); setting it here would be
+             * overridden whenever the extension notifies has-prefs. */
             if (self->ext_toggle)
                 gtk_widget_set_visible (GTK_WIDGET (self->ext_toggle), !new_mode);
             if (self->nav_icon)
@@ -285,6 +281,14 @@ on_state_is_out_of_date (ExmExtensionRow  *self G_GNUC_UNUSED,
     return state == EXM_EXTENSION_STATE_OUT_OF_DATE;
 }
 
+static gboolean
+prefs_button_visible (ExmExtensionRow *self G_GNUC_UNUSED,
+                      gboolean         has_prefs,
+                      gboolean         selection_mode)
+{
+    return has_prefs && !selection_mode;
+}
+
 static void
 exm_extension_row_class_init (ExmExtensionRowClass *klass)
 {
@@ -332,6 +336,7 @@ exm_extension_row_class_init (ExmExtensionRowClass *klass)
     gtk_widget_class_bind_template_callback (widget_class, on_row_activated);
     gtk_widget_class_bind_template_callback (widget_class, on_state_is_error);
     gtk_widget_class_bind_template_callback (widget_class, on_state_is_out_of_date);
+    gtk_widget_class_bind_template_callback (widget_class, prefs_button_visible);
 }
 
 static void

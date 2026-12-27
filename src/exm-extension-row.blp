@@ -70,7 +70,7 @@ template $ExmExtensionRow: Adw.ActionRow {
     action-name: "row.open-prefs";
     // Translators: Button's tooltip to open extension's preferences dialog
     tooltip-text: _("Open extension preferences");
-    visible: bind template.extension as <$ExmExtension>.has-prefs;
+    visible: bind $prefs_button_visible(template.extension as <$ExmExtension>.has-prefs, template.selection-mode) as <bool>;
   }
 
   [suffix]
