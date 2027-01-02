@@ -3,13 +3,13 @@
 # This file is distributed under the same license as the extension-manager package.
 # Ibai Oihanguren Sala <ibaios@disroot.org>, 2025, 2026.
 # Óscar Fernández Díaz <42654671+oscfdezdz@users.noreply.github.com>, 2025.
-# Ibai Oihanguren Sala <ibaios@users.noreply.hosted.weblate.org>, 2026.
+# Ibai Oihanguren Sala <ibaios@users.noreply.hosted.weblate.org>, 2026, 2027.
 msgid ""
 msgstr ""
 "Project-Id-Version: extension-manager\n"
 "Report-Msgid-Bugs-To: https://github.com/mjakeman/extension-manager/issues\n"
 "POT-Creation-Date: 2026-12-22 18:58+0000\n"
-"PO-Revision-Date: 2026-11-01 19:20+0000\n"
+"PO-Revision-Date: 2027-01-01 03:52+0000\n"
 "Last-Translator: Ibai Oihanguren Sala "
 "<ibaios@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/extension-manager/"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/com.mattjakeman.ExtensionManager.desktop.in.in:2
 #: data/com.mattjakeman.ExtensionManager.metainfo.xml.in.in:6
@@ -199,10 +199,8 @@ msgstr "Izena"
 
 #. Translators: Button tooltip to remove an installed extension
 #: src/exm-detail-view.blp:190
-#, fuzzy
-#| msgid "Uninstall Extension?"
 msgid "Uninstall Extension"
-msgstr "Hedapena desinstalatu?"
+msgstr "Desinstalatu hedapena"
 
 #. Translators: Button tooltip to open extension preferences
 #. Translators: Button's tooltip to open extension's preferences dialog
@@ -270,10 +268,8 @@ msgstr "Egin dohaintza"
 
 #. Translators: Title of a row under 'Links' that opens the extension's page on 'extensions.gnome.org'
 #: src/exm-detail-view.blp:439
-#, fuzzy
-#| msgid "View on Extensions"
 msgid "View on GNOME Extensions Website"
-msgstr "Ikusi Hedapenak webgunean"
+msgstr "Ikusi GNOME Hedapenak webgunean"
 
 #: src/exm-detail-view.blp:480
 msgid "Reviews and comments are disabled for this extension"
